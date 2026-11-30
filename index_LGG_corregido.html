@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090711">
+<title>Los Ginecólogos del Gol | Oficial</title>
+<style>
+:root{--bg:#090711;--panel:#151020;--line:#38214e;--purple:#a855f7;--light:#d8b4fe;--muted:#bcb4c6}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+body{background:var(--bg);color:#fff;font-family:Arial,sans-serif}
+header{position:sticky;top:0;z-index:10;background:#0b0913ed;border-bottom:1px solid #7829c8;padding:12px 5%;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px}.logo-mark{width:43px;height:48px;flex:none}.logo{font-weight:900;letter-spacing:1px;font-size:14px}.logo span{color:var(--light)}
+nav{display:flex;gap:15px;flex-wrap:wrap}nav a{color:#ddd;text-decoration:none;font-size:12px}nav a:hover{color:var(--light)}
+.hero{min-height:550px;padding:75px 7%;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;background:radial-gradient(ellipse at center,#39105f 0%,#160d25 42%,#090711 78%)}
+.hero .logo-mark{width:112px;height:126px;margin-bottom:18px;filter:drop-shadow(0 0 18px #a855f788)}
+.tag{color:#d3a4ff;border:1px solid #9143d4;padding:8px 16px;border-radius:30px;font-size:11px;letter-spacing:3px}
+h1{font-size:clamp(38px,8vw,76px);font-weight:1000;margin:22px 0 12px;line-height:1.05}h1 span{color:#b76bff}
+.hero p{color:#c1b8cb;max-width:620px;line-height:1.7}
+.buttons,.actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:24px}
+.btn,button{border:0;padding:13px 19px;border-radius:7px;text-decoration:none;font-weight:bold;font-size:13px;cursor:pointer;display:inline-block}
+.primary{background:#8737d0;color:#fff}.secondary{border:1px solid #8c4cc0;color:#fff;background:transparent}
+.btn:hover,button:hover{filter:brightness(1.15)}button:disabled{opacity:.55;cursor:wait}
+section{padding:70px 7%}.section-title{text-align:center;margin-bottom:32px}.section-title small{color:#bb72ff;letter-spacing:3px}.section-title h2{font-size:clamp(25px,4vw,36px);margin-top:10px}.section-title p{color:#aaa;margin-top:10px;line-height:1.6}
+.about,.cards,.roster{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px}
+.panel,.card,.player-card,.form-panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px}
+.panel h3,.card h3{margin-bottom:12px}.panel p,.card p{color:var(--muted);line-height:1.7;font-size:14px}
+.card{text-align:center}.card .symbol{font-size:32px;margin-bottom:12px}.form-panel{max-width:760px;margin:auto}
+form{display:grid;grid-template-columns:1fr 1fr;gap:14px}.field{display:flex;flex-direction:column;gap:7px}.field.full{grid-column:1/-1}
+label{font-size:13px;color:#e7d9f5}
+input,select{width:100%;padding:13px;border-radius:8px;border:1px solid #51356a;background:#0e0a16;color:#fff;font-size:15px}
+input[type=file]{padding:10px}small.hint{color:#aaa;line-height:1.5}
+.preview{display:none;width:100px;height:100px;object-fit:cover;border-radius:12px;border:2px solid var(--purple)}
+.status{margin-top:15px;padding:12px;border-radius:8px;background:#21152d;color:#e9d5ff;display:none;line-height:1.5}
+.player-card{padding:0;overflow:hidden;text-align:center}.player-card img{width:100%;height:118px;object-fit:cover;object-position:center 35%;background:#21152d;display:block}
+.player-info{padding:13px}.number{font-size:25px;font-weight:900;color:#c084fc}.player-info h3{margin:4px 0;font-size:15px}
+.position{font-size:11px;color:#cbb4e2;text-transform:uppercase;letter-spacing:1px}
+.captain{display:inline-block;margin-top:8px;padding:5px 9px;background:#4c2b0b;color:#ffd78a;border-radius:20px;font-size:10px;font-weight:bold}
+.group-title{margin:25px 0 14px;color:#d8b4fe;font-size:18px}.empty{grid-column:1/-1;text-align:center;color:#aaa;border:1px dashed #553a6c;border-radius:12px;padding:28px}
+.apply{background:linear-gradient(120deg,#361052,#160d23);border:1px solid #7741a1;border-radius:18px;text-align:center;padding:40px 20px}
+.socials{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}.socials a{color:white;text-decoration:none;border:1px solid #68408b;padding:13px 19px;border-radius:8px;background:#171020}
+#admin,#miembros{background:#100b18}.admin-login{max-width:760px;margin:auto}.admin-list{display:grid;gap:12px;margin-top:20px}
+.admin-row{display:grid;grid-template-columns:58px 1fr auto;gap:13px;align-items:center;background:#1b1425;border:1px solid #49305e;padding:12px;border-radius:10px}
+.admin-row img{width:58px;height:58px;object-fit:cover;border-radius:8px}.admin-row p{font-size:12px;color:#bdb0c9;margin-top:4px}
+.admin-actions{display:flex;gap:6px;flex-wrap:wrap}.admin-actions button{padding:9px;font-size:11px}
+.danger{background:#702c37;color:#fff}.success{background:#286346;color:#fff}.neutral{background:#443354;color:#fff}
+.match-admin{background:#1b1425;border:1px solid #49305e;border-radius:10px;padding:14px;line-height:1.7}
+.match-admin p{font-size:13px;color:#cfc3da}.member-box{background:#1b1425;border:1px solid #49305e;border-radius:12px;padding:16px;margin:12px 0;line-height:1.7}
+footer{text-align:center;padding:28px 15px;border-top:1px solid var(--line);color:#8f8499;font-size:12px;line-height:2}
+.footer-brand{display:flex;align-items:center;justify-content:center;gap:9px;margin-bottom:10px;color:#fff;font-weight:900}
+
+/* NUEVAS FUNCIONES LGG */
+.feature-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.stat-tile,.feature-card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
+.stat-tile strong{display:block;font-size:30px;color:#d8b4fe;margin-bottom:5px}.stat-tile span{font-size:12px;color:#bcb4c6}
+.match-card{background:linear-gradient(145deg,#1c102b,#100b18);border:1px solid #553174;border-radius:16px;padding:18px;margin-bottom:14px}
+.match-head{display:flex;justify-content:space-between;gap:12px;align-items:center;color:#d8b4fe;font-size:12px;flex-wrap:wrap}
+.match-score{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:center;text-align:center;margin:18px 0}
+.match-team{display:flex;flex-direction:column;align-items:center;gap:7px;font-weight:bold}.match-team img{width:58px;height:58px;object-fit:contain;border-radius:12px;background:#0b0810;padding:5px}
+.score{font-size:34px;font-weight:1000;letter-spacing:2px}.match-meta,.goal-list{color:#c8bdcf;font-size:13px;line-height:1.8}.goal-list{border-top:1px solid #49305e;margin-top:12px;padding-top:10px}
+.feature-form{display:grid;gap:12px;background:#1b1425;border:1px solid #49305e;border-radius:12px;padding:16px;margin:14px 0}
+.feature-form input,.feature-form textarea,.feature-form select{background:#0e0a16;color:white;border:1px solid #51356a;border-radius:8px;padding:12px;width:100%;font:inherit}
+.feature-form textarea{min-height:90px;resize:vertical}.feature-form label{display:block;margin-bottom:6px}.feature-form .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.admin-feature-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.photo-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.photo-grid img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;border:1px solid #49305e}
+.rank-row{display:grid;grid-template-columns:34px 1fr auto;align-items:center;gap:10px;padding:11px;border-bottom:1px solid #38214e}.rank-row img{width:42px;height:42px;border-radius:50%;object-fit:cover}
+.player-share{margin-top:8px;background:#37204b;color:#fff;padding:8px 10px;border-radius:7px;font-size:11px}
+.mobile-nav{display:none;position:fixed;bottom:0;left:0;right:0;z-index:30;background:#0b0913f5;border-top:1px solid #68408b;padding:8px 4px calc(8px + env(safe-area-inset-bottom));justify-content:space-around;backdrop-filter:blur(12px)}.mobile-nav a{color:#e9d5ff;text-decoration:none;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:18px}.mobile-nav span{font-size:9px;letter-spacing:.3px}
+@media(max-width:760px){.feature-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.admin-feature-grid{grid-template-columns:1fr}.photo-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.feature-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.stat-tile{padding:12px}.stat-tile strong{font-size:24px}.match-score{gap:5px}.match-team img{width:46px;height:46px}.score{font-size:27px}.feature-form .two{grid-template-columns:1fr}.rank-row{grid-template-columns:28px 1fr auto}}
+
+[hidden]{display:none!important}
+/* INTRO: se reproduce en cada carga o recarga */
+#introLGG{position:fixed;inset:0;z-index:99999;background:#05030a;display:flex;align-items:center;justify-content:center;overflow:hidden;opacity:1;transition:opacity .7s ease,visibility .7s ease}
+#introLGG img{width:100%;height:100%;object-fit:cover}
+#introLGG.finished{opacity:0;visibility:hidden;pointer-events:none}
+body.intro-active{overflow:hidden}
+@media(max-width:600px){#introLGG img{object-fit:contain}}
+@media(prefers-reduced-motion:reduce){#introLGG{transition:none}}
+@media(max-width:760px){.mobile-nav{display:flex}body{padding-bottom:68px}header{justify-content:center;text-align:center}.brand{justify-content:center}nav{justify-content:center}.about,.cards,.roster{grid-template-columns:repeat(2,minmax(0,1fr))}section{padding:55px 5%}}
+@media(max-width:480px){.about,.cards,.roster{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.player-card img{height:105px}.player-info{padding:10px}.player-info h3{font-size:13px}form{grid-template-columns:1fr}.field.full{grid-column:auto}.admin-row{grid-template-columns:48px 1fr}.admin-row img{width:48px;height:48px}.admin-actions{grid-column:1/-1}}
+</style>
+</head>
+<body>
+<div id="introLGG" aria-label="Presentación de Los Ginecólogos del Gol">
+ <img src="file_00000000b36081f69c4544ea7df64e8f.gif" alt="Presentación de Los Ginecólogos del Gol" onerror="document.getElementById('introLGG').remove()">
+</div>
+<header>
+ <div class="brand">
+  <svg class="logo-mark" viewBox="0 0 100 112" role="img" aria-label="Escudo LGG"><path d="M50 4 L91 19 V57 Q87 84 50 106 Q13 84 9 57 V19Z" fill="#160d25" stroke="#c084fc" stroke-width="4"/><path d="M50 12 L83 24 V56 Q79 78 50 96 Q21 78 17 56 V24Z" fill="none" stroke="#6b2a9b" stroke-width="2"/><path d="M50 25 L55 42 L73 42 L59 53 L64 71 L50 60 L36 71 L41 53 L27 42 L45 42Z" fill="#c084fc"/><path d="M25 79 Q50 88 75 79" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/><text x="50" y="87" fill="#fff" font-size="8" font-weight="bold" text-anchor="middle">LGG</text></svg>
+  <div class="logo">LOS <span>GINECÓLOGOS</span><br>DEL GOL</div>
+ </div>
+ <nav><a href="#inicio">Inicio</a><a href="#plantilla">Plantilla</a><a href="#calendario">Partidos</a><a href="#estadisticas">Estadísticas</a><a href="#galeria">Galería</a><a href="#equipo">Identidad</a><a href="#registro">Inscripciones</a><a href="#partidos">Retarnos</a><a href="#miembros">Miembros</a><a href="#redes">Redes</a><a href="#admin">Administración</a></nav>
+</header>
+<main>
+<section class="hero" id="inicio">
+ <svg class="logo-mark" viewBox="0 0 100 112" role="img" aria-label="Escudo LGG"><path d="M50 4 L91 19 V57 Q87 84 50 106 Q13 84 9 57 V19Z" fill="#160d25" stroke="#d8b4fe" stroke-width="4"/><path d="M50 12 L83 24 V56 Q79 78 50 96 Q21 78 17 56 V24Z" fill="none" stroke="#8737d0" stroke-width="2"/><path d="M50 25 L55 42 L73 42 L59 53 L64 71 L50 60 L36 71 L41 53 L27 42 L45 42Z" fill="#c084fc"/><path d="M25 79 Q50 88 75 79" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/><text x="50" y="87" fill="#fff" font-size="8" font-weight="bold" text-anchor="middle">LGG</text></svg>
+ <span class="tag">IBAGUÉ · TOLIMA · COLOMBIA · FÚTBOL 6</span><h1>NO JUGAMOS<br><span>PARA PARTICIPAR.</span></h1>
+ <p>Un equipo, una identidad y una sola mentalidad: competir, crecer y dejar huella dentro de la cancha.</p>
+ <div class="feature-card" style="margin-top:22px;min-width:min(100%,300px)"><small style="color:#c084fc;letter-spacing:2px">NUESTRA HISTORIA</small><div id="foundationCounter" style="font-size:25px;font-weight:900;margin-top:7px">Fecha de fundación por configurar</div><small id="foundationDateLabel" style="color:#bcb4c6">La administración podrá establecerla.</small></div>
+ <div class="buttons"><a class="btn primary" href="#registro">QUIERO SER PARTE</a><a class="btn secondary" href="#partidos">RETAR AL EQUIPO</a></div>
+</section>
+<section id="plantilla"><div class="section-title"><small>PLANTEL OFICIAL</small><h2>LA PLANTILLA</h2><p>Jugadores aprobados por la administración.</p></div><h3 class="group-title">⭐ TITULARES</h3><div class="roster" id="titulares"><div class="empty">Cargando plantilla...</div></div><h3 class="group-title">SUPLENTES</h3><div class="roster" id="suplentes"><div class="empty">Cargando plantilla...</div></div></section>
+<section id="equipo"><div class="section-title"><small>NUESTRA IDENTIDAD</small><h2>UN EQUIPO. UNA PASIÓN.</h2></div><div class="about">
+<div class="panel"><h3>La mentalidad Ginecólogos</h3><p>Disciplina, compañerismo y hambre de victoria. Cada partido es una oportunidad para demostrar quiénes somos.</p></div>
+<div class="panel"><h3>Fútbol 6 sintética</h3><p>Competimos unidos, mejoramos nuestro nivel y construimos una comunidad alrededor de nuestra pasión por el fútbol.</p></div>
+<div class="panel"><h3>Nuestras posiciones</h3><p>Arquero · Defensa · Central · Delantero</p></div></div></section>
+
+<section id="estadisticas"><div class="section-title"><small>DATOS OFICIALES</small><h2>ESTADÍSTICAS DEL EQUIPO</h2><p>Los números se calculan con partidos registrados y participaciones confirmadas.</p></div>
+<div class="feature-grid" id="teamStats"><div class="empty">Cargando estadísticas...</div></div>
+<h3 class="group-title">🏆 TABLA DE GOLEADORES</h3><div class="form-panel" id="topScorers"><div class="empty">Cargando goleadores...</div></div>
+<h3 class="group-title">ESTADÍSTICAS INDIVIDUALES</h3><div class="form-panel" id="playerStats"><div class="empty">Cargando jugadores...</div></div></section>
+<section id="calendario"><div class="section-title"><small>AGENDA Y MARCADORES</small><h2>RESULTADOS Y CALENDARIO</h2><p>Próximos encuentros y resultados oficiales de LGG.</p></div><div id="matchesPublic"><div class="empty">Cargando calendario...</div></div></section>
+<section id="noticias"><div class="section-title"><small>COMUNICADOS</small><h2>NOTICIAS OFICIALES</h2><p>Información y novedades de Los Ginecólogos del Gol.</p></div><div class="cards" id="newsPublic"><div class="empty">Cargando noticias...</div></div></section>
+<section id="patrocinadores"><div class="section-title"><small>ALIADOS DEL EQUIPO</small><h2>NUESTROS PATROCINADORES</h2><p>Marcas y personas que apoyan este movimiento.</p></div><div class="cards" id="sponsorsPublic"><div class="empty">Próximamente.</div></div></section>
+<section id="galeria"><div class="section-title"><small>RECUERDOS EN LA CANCHA</small><h2>GALERÍA OFICIAL · PARTIDOS</h2><p>Fotografías de nuestros encuentros, organizadas por partido.</p></div><div id="galleryPublic"><div class="empty">Cargando fotografías...</div></div></section>
+
+<section id="registro"><div class="section-title"><small>FORMA PARTE DEL EQUIPO</small><h2>INSCRIPCIÓN DE JUGADOR</h2><p>Completa tus datos. Tu solicitud quedará pendiente hasta que la administración la apruebe.</p></div>
+<div class="form-panel"><form id="registrationForm">
+<div class="field full"><label for="playerName">Nombre completo</label><input id="playerName" maxlength="70" required placeholder="Tu nombre y apellido"></div>
+<div class="field"><label for="playerNumber">Número de camiseta</label><input id="playerNumber" type="number" min="1" max="99" required placeholder="Ej. 10"></div>
+<div class="field"><label for="playerPosition">Posición</label><select id="playerPosition" required><option value="">Selecciona tu posición</option><option>Arquero</option><option>Defensa</option><option>Central</option><option>Delantero</option></select></div>
+<div class="field full"><label for="playerPhoto">Fotografía desde tu galería</label><input id="playerPhoto" type="file" accept="image/jpeg,image/png,image/webp" required><small class="hint">Foto JPG, PNG o WebP. Máximo 4 MB.</small><img id="photoPreview" class="preview" alt="Vista previa"></div>
+<div class="field full"><button class="primary" id="submitRegistration" type="submit">ENVIAR INSCRIPCIÓN</button></div></form><div class="status" id="registrationStatus" role="status"></div></div></section>
+<section id="partidos"><div class="section-title"><small>DESAFÍA AL EQUIPO</small><h2>¿QUIERES SACAR PARTIDO CONTRA NOSOTROS?</h2><p>Envíanos los datos de tu equipo y revisaremos la propuesta.</p></div>
+<div class="form-panel"><form id="matchForm">
+<div class="field"><label for="matchPhone">Número de teléfono</label><input id="matchPhone" type="tel" maxlength="25" required placeholder="Ej. 300 123 4567"></div>
+<div class="field"><label for="matchPlace">Lugar / cancha</label><input id="matchPlace" maxlength="120" required placeholder="Nombre o dirección"></div>
+<div class="field"><label for="matchDay">Día propuesto</label><input id="matchDay" type="date" required></div>
+<div class="field"><label for="matchTime">Hora propuesta</label><input id="matchTime" type="time" required></div>
+<div class="field"><label for="matchBet">¿Partido apostado?</label><select id="matchBet" required><option value="">Selecciona</option><option value="Sí">Sí</option><option value="No">No</option></select></div>
+<div class="field"><label for="matchTeam">Nombre del equipo</label><input id="matchTeam" maxlength="100" required placeholder="Nombre de tu equipo"></div>
+<div class="field full"><label for="matchCaptain">Capitán del equipo</label><input id="matchCaptain" maxlength="70" required placeholder="Nombre del capitán"></div>
+<div class="field full"><button class="primary" id="submitMatch" type="submit">ENVIAR PROPUESTA DE PARTIDO</button></div></form>
+<div class="status" id="matchStatus" role="status"></div><p class="hint" style="margin-top:14px;text-align:center">Enviar la propuesta no confirma el partido. La administración se comunicará contigo.</p></div></section>
+<section id="miembros"><div class="section-title"><small>SOLO PARA EL PLANTEL</small><h2>PRÓXIMOS PARTIDOS</h2><p>Acceso privado para miembros aprobados de Los Ginecólogos del Gol.</p></div>
+<div class="form-panel">
+<div id="memberAuth">
+<h3 class="group-title">Crear cuenta de jugador</h3>
+<form id="memberSignupForm">
+<div class="field full"><label for="memberName">Nombre completo</label><input id="memberName" maxlength="70" required placeholder="Tu nombre"></div>
+<div class="field full"><label for="memberEmail">Correo electrónico</label><input id="memberEmail" type="email" autocomplete="email" required placeholder="correo@ejemplo.com"></div>
+<div class="field full"><label for="memberPassword">Contraseña (mínimo 8 caracteres)</label><input id="memberPassword" type="password" minlength="8" autocomplete="new-password" required></div>
+<div class="field full"><button class="primary" id="memberSignupButton" type="submit">SOLICITAR ACCESO</button></div></form>
+<div class="status" id="memberSignupStatus" role="status"></div>
+<div class="divider"></div>
+<h3 class="group-title">Ya tengo una cuenta</h3>
+<form id="memberLoginForm">
+<div class="field full"><label for="memberLoginEmail">Correo electrónico</label><input id="memberLoginEmail" type="email" autocomplete="username" required></div>
+<div class="field full"><label for="memberLoginPassword">Contraseña</label><input id="memberLoginPassword" type="password" autocomplete="current-password" required></div>
+<div class="field full"><button class="primary" id="memberLoginButton" type="submit">ENTRAR A PARTIDOS</button></div></form>
+<div class="status" id="memberLoginStatus" role="status"></div>
+</div>
+<div id="memberPrivate" hidden>
+<div class="actions"><button class="danger" id="memberLogout" type="button">CERRAR SESIÓN</button></div>
+<p id="memberWelcome" style="color:#d8b4fe;margin:15px 0"></p>
+<div id="acceptedMatches" class="admin-list"><div class="empty">Cargando partidos...</div></div>
+</div>
+</div></section>
+<section id="redes"><div class="section-title"><small>SÍGUENOS</small><h2>EL MOVIMIENTO TAMBIÉN ESTÁ AFUERA</h2><p>Partidos, resultados y todo lo que vivimos como equipo.</p></div>
+<div class="socials"><a href="https://www.instagram.com/los_ginecologosdelgol?dmpr=MTIyenhsZDhsNzh6Nw==" target="_blank" rel="noopener">INSTAGRAM ↗</a><a href="https://www.tiktok.com/@losginecologosdelgol?_r=1&_t=ZS-9BpROiV" target="_blank" rel="noopener">TIKTOK ↗</a><a href="https://chat.whatsapp.com/JfLHkCkf1iHLejI51bGhGj?s=cl&p=a&iam=2" target="_blank" rel="noopener">WHATSAPP ↗</a></div></section>
+<section id="admin"><div class="section-title"><small>ACCESO RESTRINGIDO</small><h2>PANEL DE ADMINISTRACIÓN</h2><p>Inicia sesión con el usuario administrador creado en Supabase.</p></div>
+<div class="form-panel admin-login"><form id="loginForm">
+<div class="field full"><label for="adminEmail">Correo de administrador</label><input id="adminEmail" type="email" autocomplete="username" required></div>
+<div class="field full"><label for="adminPassword">Contraseña</label><input id="adminPassword" type="password" autocomplete="current-password" required></div>
+<div class="field full"><button class="primary" id="loginButton" type="submit">INICIAR SESIÓN</button></div></form>
+<div class="status" id="adminStatus" role="status"></div>
+<div id="adminDashboard" hidden><div class="actions"><button class="secondary" id="refreshAdmin" type="button">ACTUALIZAR SOLICITUDES</button><button class="danger" id="logoutButton" type="button">CERRAR SESIÓN</button></div>
+<h3 class="group-title">Solicitudes de jugadores</h3><div id="pendingList" class="admin-list"></div>
+<h3 class="group-title">Jugadores aprobados</h3><div id="approvedList" class="admin-list"></div>
+<h3 class="group-title">Propuestas para jugar contra nosotros</h3><div id="matchRequestsList" class="admin-list"></div>
+<h3 class="group-title">Solicitudes de acceso de miembros</h3><div id="memberRequestsList" class="admin-list"></div>
+<h3 class="group-title">⚽ Gestión deportiva</h3>
+<div class="admin-feature-grid">
+ <div class="feature-form"><h3>Registrar / actualizar partido</h3>
+  <label>Editar partido existente (opcional)<select id="admEditMatch"><option value="">Crear partido nuevo</option></select></label>
+  <label>Equipo rival<input id="admRival" maxlength="90" placeholder="Nombre del rival"></label>
+  <label>Escudo del rival<input id="admRivalLogo" type="file" accept="image/jpeg,image/png,image/webp"></label>
+  <div class="two"><label>Fecha<input id="admMatchDate" type="date" required></label><label>Hora<input id="admMatchTime" type="time"></label></div>
+  <label>Cancha / lugar<input id="admMatchPlace" maxlength="140"></label>
+  <div class="two"><label>Goles LGG<input id="admGoalsLGG" type="number" min="0" value="0"></label><label>Goles rival<input id="admGoalsRival" type="number" min="0" value="0"></label></div>
+  <label>Estado<select id="admMatchStatus"><option value="programado">Próximo partido</option><option value="jugado">Partido ya jugado</option></select></label>
+  <label>Jugador del partido<select id="admMvp"><option value="">Sin elegir todavía</option></select></label>
+  <label>Goleadores (uno por línea: Jugador | minuto | asistente). Para gol rival: RIVAL | minuto</label><textarea id="admGoalLines" placeholder="Nombre del jugador | 12 | Nombre del asistente&#10;Nombre del jugador | 35 |&#10;RIVAL | 41"></textarea>
+  <label>Jugadores que participaron (selección múltiple)<select id="admParticipants" multiple size="6"></select></label>
+  <label>Estadísticas por jugador (una línea: Nombre | atajadas | goles recibidos | amarillas | rojas). Solo para quienes jugaron.</label><textarea id="admPlayerLines" placeholder="Nombre del arquero | 8 | 2 | 0 | 0"></textarea>
+  <label>Notas del partido<input id="admMatchNotes" maxlength="250" placeholder="Opcional"></label>
+  <button class="primary" id="saveMatchAdmin" type="button">GUARDAR PARTIDO</button><div class="status" id="matchAdminStatus"></div>
+ </div>
+ <div class="feature-form"><h3>Convocatorias y asistencia</h3>
+  <label>Título<input id="admCallTitle" placeholder="Convocatoria vs..." maxlength="100"></label>
+  <div class="two"><label>Fecha<input id="admCallDate" type="date"></label><label>Hora<input id="admCallTime" type="time"></label></div>
+  <label>Lugar<input id="admCallPlace" maxlength="120"></label>
+  <label>Mensaje<input id="admCallMessage" maxlength="250" placeholder="Puntualidad, uniforme, etc."></label>
+  <label>Jugadores convocados<select id="admCalledPlayers" multiple size="6"></select></label>
+  <button class="primary" id="saveCallAdmin" type="button">PUBLICAR CONVOCATORIA</button><div class="status" id="callAdminStatus"></div>
+  <h4 class="group-title">Control de asistencia</h4><div id="attendanceAdmin"></div>
+ </div>
+ <div class="feature-form"><h3>Publicar noticia oficial</h3><label>Título<input id="admNewsTitle" maxlength="120"></label><label>Contenido<textarea id="admNewsBody"></textarea></label><label>Imagen<input id="admNewsImage" type="file" accept="image/jpeg,image/png,image/webp"></label><button class="primary" id="saveNewsAdmin" type="button">PUBLICAR NOTICIA</button><div class="status" id="newsAdminStatus"></div></div>
+ <div class="feature-form"><h3>Agregar patrocinador</h3><label>Nombre<input id="admSponsorName" maxlength="100"></label><label>Logo<input id="admSponsorLogo" type="file" accept="image/jpeg,image/png,image/webp"></label><label>Enlace (opcional)<input id="admSponsorLink" type="url" placeholder="https://"></label><button class="primary" id="saveSponsorAdmin" type="button">GUARDAR PATROCINADOR</button><div class="status" id="sponsorAdminStatus"></div></div>
+ <div class="feature-form"><h3>Subir fotos de un partido</h3><label>Partido<select id="admGalleryMatch"></select></label><label>Fotografías (puedes seleccionar varias)<input id="admGalleryFiles" type="file" accept="image/jpeg,image/png,image/webp" multiple></label><label>Descripción<input id="admGalleryCaption" maxlength="150"></label><button class="primary" id="saveGalleryAdmin" type="button">SUBIR FOTOGRAFÍAS</button><div class="status" id="galleryAdminStatus"></div></div>
+ <div class="feature-form"><h3>Identidad del equipo</h3><label>Fecha de fundación<input id="admFoundationDate" type="date"></label><label>Tu logo personal<input id="admPersonalLogo" type="file" accept="image/jpeg,image/png,image/webp"></label><button class="primary" id="saveIdentityAdmin" type="button">GUARDAR IDENTIDAD</button><div class="status" id="identityAdminStatus"></div><p class="hint">El logo personal se mostrará junto al escudo LGG en las fichas de resultados.</p></div>
+</div>
+<h3 class="group-title">Partidos registrados</h3><div id="matchesAdminList" class="admin-list"></div>
+
+</div></div></section>
+</main>
+<div class="mobile-nav"><a href="#inicio">⌂<span>Inicio</span></a><a href="#plantilla">♟<span>Plantilla</span></a><a href="#calendario">⚽<span>Partidos</span></a><a href="#estadisticas">🏆<span>Stats</span></a><a href="#admin">⚙<span>Admin</span></a></div>
+<footer><div class="footer-brand"><svg class="logo-mark" viewBox="0 0 100 112" role="img" aria-label="Escudo LGG"><path d="M50 4 L91 19 V57 Q87 84 50 106 Q13 84 9 57 V19Z" fill="#160d25" stroke="#c084fc" stroke-width="4"/><path d="M50 25 L55 42 L73 42 L59 53 L64 71 L50 60 L36 71 L41 53 L27 42 L45 42Z" fill="#c084fc"/><text x="50" y="87" fill="#fff" font-size="8" font-weight="bold" text-anchor="middle">LGG</text></svg>LOS GINECÓLOGOS DEL GOL</div>LOS GINECÓLOGOS DEL GOL © 2026<br>IBAGUÉ, TOLIMA · COLOMBIA<br>UNA PASIÓN. UN EQUIPO. UNA IDENTIDAD.</footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL="https://oroldirgzdyibcjijqlt.supabase.co";
+const SUPABASE_ANON_KEY="sb_publishable_8XBNrSAi0VuE4yeGehDGDg_qWHT3JWA";
+const supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+const BUCKET="fotos-jugadores";const $=id=>document.getElementById(id);
+function showStatus(id,message,isError=false){const el=$(id);el.textContent=message;el.style.display="block";el.style.background=isError?"#4a2029":"#21152d";}
+function safeText(value){return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function fileExt(file){const ext=(file.name.split(".").pop()||"jpg").toLowerCase();return ["jpg","jpeg","png","webp"].includes(ext)?ext:"jpg";}
+$("playerPhoto").addEventListener("change",()=>{const file=$("playerPhoto").files[0],preview=$("photoPreview");if(!file){preview.style.display="none";return;}if(file.size>4*1024*1024){showStatus("registrationStatus","La foto supera los 4 MB. Elige una más pequeña.",true);$("playerPhoto").value="";preview.style.display="none";return;}preview.src=URL.createObjectURL(file);preview.style.display="block";});
+$("registrationForm").addEventListener("submit",async e=>{e.preventDefault();const button=$("submitRegistration");button.disabled=true;button.textContent="ENVIANDO...";try{
+const nombre=$("playerName").value.trim(),numero=Number($("playerNumber").value),posicion=$("playerPosition").value,foto=$("playerPhoto").files[0];
+if(!nombre||!Number.isInteger(numero)||numero<1||numero>99||!["Arquero","Defensa","Central","Delantero"].includes(posicion)||!foto)throw new Error("Revisa los datos y selecciona una fotografía.");
+if(foto.size>4*1024*1024)throw new Error("La fotografía debe pesar máximo 4 MB.");if(!["image/jpeg","image/png","image/webp"].includes(foto.type))throw new Error("Formato no permitido. Usa JPG, PNG o WebP.");
+const path=`solicitudes/${crypto.randomUUID()}.${fileExt(foto)}`;const {error:uploadError}=await supabaseClient.storage.from(BUCKET).upload(path,foto,{cacheControl:"3600",upsert:false,contentType:foto.type});if(uploadError)throw uploadError;
+const {data:urlData}=supabaseClient.storage.from(BUCKET).getPublicUrl(path);const {error:insertError}=await supabaseClient.from("jugadores").insert({nombre,numero,posicion,foto_url:urlData.publicUrl,estado:"pendiente",es_capitan:false,titular:false});if(insertError){await supabaseClient.storage.from(BUCKET).remove([path]);throw insertError;}
+$("registrationForm").reset();$("photoPreview").style.display="none";showStatus("registrationStatus","¡Inscripción recibida! Tu solicitud quedó pendiente de aprobación.");
+}catch(err){showStatus("registrationStatus",err.message||"No se pudo enviar la inscripción.",true);}finally{button.disabled=false;button.textContent="ENVIAR INSCRIPCIÓN";}});
+$("matchForm").addEventListener("submit",async e=>{e.preventDefault();const button=$("submitMatch");button.disabled=true;button.textContent="ENVIANDO...";try{
+const payload={telefono:$("matchPhone").value.trim(),lugar:$("matchPlace").value.trim(),dia:$("matchDay").value,hora:$("matchTime").value,apostado:$("matchBet").value,nombre_equipo:$("matchTeam").value.trim(),capitan:$("matchCaptain").value.trim()};
+if(Object.values(payload).some(v=>!v))throw new Error("Completa todos los campos.");const {error}=await supabaseClient.from("solicitudes_partidos").insert(payload);if(error)throw error;
+$("matchForm").reset();showStatus("matchStatus","¡Propuesta enviada! La administración revisará los datos y se comunicará contigo para confirmar.");
+}catch(err){showStatus("matchStatus","No se pudo enviar la propuesta: "+(err.message||"Error desconocido."),true);}finally{button.disabled=false;button.textContent="ENVIAR PROPUESTA DE PARTIDO";}});
+function playerCard(p){return `<article class="player-card"><img src="${safeText(p.foto_url||"")}" alt="Foto de ${safeText(p.nombre)}" loading="lazy"><div class="player-info"><div class="number">#${safeText(p.numero)}</div><h3>${safeText(p.nombre)}</h3><div class="position">${safeText(p.posicion)}</div>${p.es_capitan?'<span class="captain">★ CAPITÁN</span>':""}</div></article>`;}
+async function loadRoster(){
+ const t=$("titulares"),s=$("suplentes");
+ if(!t||!s){console.error("No se encontraron los contenedores de la plantilla (#titulares/#suplentes).");return;}
+ t.innerHTML='<div class="empty">Cargando titulares...</div>';
+ s.innerHTML='<div class="empty">Cargando suplentes...</div>';
+ try{
+  if(!window.supabase||!supabaseClient)throw new Error("La biblioteca o conexión de Supabase no está disponible. Comprueba tu conexión a internet y vuelve a cargar la página.");
+  const {data,error}=await supabaseClient
+   .from("jugadores")
+   .select("id,nombre,numero,posicion,foto_url,es_capitan,titular")
+   .eq("estado","aprobado")
+   .order("numero",{ascending:true});
+  if(error)throw error;
+  const players=Array.isArray(data)?data:[];
+  const starters=players.filter(p=>p.titular===true);
+  const bench=players.filter(p=>p.titular!==true);
+  t.innerHTML=starters.length?starters.map(playerCard).join(""):'<div class="empty">Aún no hay titulares publicados.</div>';
+  s.innerHTML=bench.length?bench.map(playerCard).join(""):'<div class="empty">Aún no hay suplentes publicados.</div>';
+  console.info(`Plantilla cargada correctamente: ${starters.length} titular(es), ${bench.length} suplente(s).`);
+ }catch(err){
+  console.error("Error cargando la plantilla desde Supabase:",err);
+  const detail=[err?.message,err?.code?`Código: ${err.code}`:"",err?.details?`Detalle: ${err.details}`:""].filter(Boolean).join(" · ")||"Error desconocido al consultar la tabla jugadores.";
+  t.innerHTML=`<div class="empty">No se pudo cargar la plantilla.<br><small>${safeText(detail)}</small></div>`;
+  s.innerHTML='<div class="empty">Esperando a que se resuelva el error de conexión.</div>';
+ }
+}
+async function isAdmin(){const {data:{user},error:userError}=await supabaseClient.auth.getUser();if(userError)return {ok:false,message:userError.message};if(!user)return {ok:false,message:"No hay sesión activa."};const {data,error}=await supabaseClient.from("admin_users").select("user_id").eq("user_id",user.id).maybeSingle();if(error)return {ok:false,message:"Error consultando admin_users: "+error.message};return data?{ok:true,userId:user.id}:{ok:false,message:"Esta cuenta no tiene permisos de administrador."};}
+async function getMemberProfile(){const {data:{user}}=await supabaseClient.auth.getUser();if(!user)return {user:null,profile:null,error:null};const {data,error}=await supabaseClient.from("miembros_equipo").select("user_id,nombre,aprobado").eq("user_id",user.id).maybeSingle();return {user,profile:data,error};}
+async function routeSession(){const {data:{session}}=await supabaseClient.auth.getSession();if(!session){$("adminDashboard").hidden=true;$("loginForm").hidden=false;$("memberAuth").hidden=false;$("memberPrivate").hidden=true;return;}
+const admin=await isAdmin();if(admin.ok){$("loginForm").hidden=true;$("adminDashboard").hidden=false;$("memberAuth").hidden=true;$("memberPrivate").hidden=true;await loadAdminLists();await loadAdminFeatures();return;}
+$("adminDashboard").hidden=true;$("loginForm").hidden=false;$("memberAuth").hidden=true;$("memberPrivate").hidden=false;
+const result=await getMemberProfile();if(result.error){showStatus("memberLoginStatus","No se pudo consultar tu acceso: "+result.error.message,true);$("memberPrivate").hidden=true;$("memberAuth").hidden=false;return;}
+if(!result.profile){showStatus("memberLoginStatus","Tu cuenta aún no tiene perfil de miembro. Contacta al administrador.",true);$("memberPrivate").hidden=true;$("memberAuth").hidden=false;return;}
+if(!result.profile.aprobado){showStatus("memberLoginStatus","Tu cuenta está pendiente de aprobación por la administración.",false);$("memberPrivate").hidden=true;$("memberAuth").hidden=false;return;}
+$("memberWelcome").textContent="Bienvenido/a, "+result.profile.nombre+". Estos son los partidos confirmados del equipo.";await loadAcceptedMatches();}
+$("loginForm").addEventListener("submit",async e=>{e.preventDefault();$("loginButton").disabled=true;try{const {error}=await supabaseClient.auth.signInWithPassword({email:$("adminEmail").value.trim(),password:$("adminPassword").value});if(error)throw error;await routeSession();if($("adminDashboard").hidden)showStatus("adminStatus","Esta cuenta no tiene permisos de administrador.",true);}catch(err){showStatus("adminStatus","Error al iniciar sesión: "+err.message,true);}finally{$("loginButton").disabled=false;}});
+$("memberSignupForm").addEventListener("submit",async e=>{e.preventDefault();const b=$("memberSignupButton");b.disabled=true;try{const nombre=$("memberName").value.trim(),email=$("memberEmail").value.trim(),password=$("memberPassword").value;if(nombre.length<2)throw new Error("Escribe tu nombre completo.");if(password.length<8)throw new Error("La contraseña debe tener mínimo 8 caracteres.");const {data,error}=await supabaseClient.auth.signUp({email,password,options:{data:{nombre}}});if(error)throw error;$("memberSignupForm").reset();showStatus("memberSignupStatus",data.session?"Cuenta creada. Tu acceso está pendiente de aprobación.":"Cuenta creada. Revisa tu correo para confirmar la cuenta; después podrás iniciar sesión. La administración debe aprobar tu acceso.");}catch(err){showStatus("memberSignupStatus","No se pudo crear la cuenta: "+err.message,true);}finally{b.disabled=false;}});
+$("memberLoginForm").addEventListener("submit",async e=>{e.preventDefault();const b=$("memberLoginButton");b.disabled=true;try{const {error}=await supabaseClient.auth.signInWithPassword({email:$("memberLoginEmail").value.trim(),password:$("memberLoginPassword").value});if(error)throw error;await routeSession();}catch(err){showStatus("memberLoginStatus","No se pudo iniciar sesión: "+err.message,true);}finally{b.disabled=false;}});
+async function loadAcceptedMatches(){const el=$("acceptedMatches");el.innerHTML='<div class="empty">Cargando partidos...</div>';const {data,error}=await supabaseClient.from("solicitudes_partidos").select("id,nombre_equipo,capitan,telefono,lugar,dia,hora,apostado").eq("estado","aceptado").order("dia",{ascending:true}).order("hora",{ascending:true});if(error){el.innerHTML=`<div class="empty">No se pudieron cargar los partidos: ${safeText(error.message)}</div>`;return;}el.innerHTML=data?.length?data.map(m=>`<article class="match-admin"><strong>⚽ ${safeText(m.nombre_equipo)} vs. Los Ginecólogos del Gol</strong><p>📍 Lugar: ${safeText(m.lugar)}</p><p>📅 Fecha: ${safeText(m.dia)} · 🕒 Hora: ${safeText(String(m.hora).slice(0,5))}</p><p>🏆 Partido apostado: ${safeText(m.apostado)}</p></article>`).join(""):'<div class="empty">No hay próximos partidos confirmados por ahora.</div>';}
+$("memberLogout").addEventListener("click",async()=>{await supabaseClient.auth.signOut();$("memberPrivate").hidden=true;$("memberAuth").hidden=false;showStatus("memberLoginStatus","Sesión cerrada correctamente.");});
+function adminCard(p){const pending=p.estado==="pendiente";return `<div class="admin-row"><img src="${safeText(p.foto_url||"")}" alt=""><div><strong>${safeText(p.nombre)} · #${safeText(p.numero)}</strong><p>${safeText(p.posicion)} · ${pending?"Pendiente":(p.es_capitan?"Capitán":"Aprobado")}</p></div><div class="admin-actions">${pending?`<button class="success" data-action="approve" data-id="${p.id}">APROBAR</button><button class="danger" data-action="reject" data-id="${p.id}">RECHAZAR</button>`:`<button class="neutral" data-action="captain" data-id="${p.id}">${p.es_capitan?"QUITAR CAPITÁN":"HACER CAPITÁN"}</button><button class="neutral" data-action="starter" data-id="${p.id}">${p.titular?"PASAR A SUPLENTES":"HACER TITULAR"}</button><button class="danger" data-action="delete" data-id="${p.id}">ELIMINAR</button>`}</div></div>`;}
+async function loadAdminLists(){const pending=$("pendingList"),approved=$("approvedList");pending.innerHTML='<div class="empty">Cargando...</div>';approved.innerHTML='<div class="empty">Cargando...</div>';const {data,error}=await supabaseClient.from("jugadores").select("*").order("created_at",{ascending:false});if(error){pending.innerHTML=`<div class="empty">${safeText(error.message)}</div>`;approved.innerHTML="";return;}const pend=(data||[]).filter(p=>p.estado==="pendiente"),ok=(data||[]).filter(p=>p.estado==="aprobado");pending.innerHTML=pend.length?pend.map(adminCard).join(""):'<div class="empty">No hay solicitudes pendientes.</div>';approved.innerHTML=ok.length?ok.map(adminCard).join(""):'<div class="empty">Todavía no hay jugadores aprobados.</div>';await loadMatchRequests();await loadMemberRequests();}
+async function loadMatchRequests(){const el=$("matchRequestsList");el.innerHTML='<div class="empty">Cargando propuestas...</div>';const {data,error}=await supabaseClient.from("solicitudes_partidos").select("*").order("created_at",{ascending:false});if(error){el.innerHTML=`<div class="empty">No se pudieron cargar: ${safeText(error.message)}</div>`;return;}el.innerHTML=data?.length?data.map(m=>`<article class="match-admin"><strong>${safeText(m.nombre_equipo)}</strong><p>Capitán: ${safeText(m.capitan)} · Teléfono: ${safeText(m.telefono)}</p><p>Lugar: ${safeText(m.lugar)}</p><p>Fecha: ${safeText(m.dia)} · Hora: ${safeText(String(m.hora).slice(0,5))}</p><p>Partido apostado: ${safeText(m.apostado)} · Estado: <b>${safeText(m.estado||"pendiente")}</b></p>${(m.estado||"pendiente")==="pendiente"?`<div class="admin-actions"><button class="success" data-match-action="aceptado" data-id="${m.id}">ACEPTAR</button><button class="danger" data-match-action="rechazado" data-id="${m.id}">RECHAZAR</button></div>`:""}</article>`).join(""):'<div class="empty">Todavía no hay propuestas.</div>';}
+async function loadMemberRequests(){const el=$("memberRequestsList");el.innerHTML='<div class="empty">Cargando miembros...</div>';const {data,error}=await supabaseClient.from("miembros_equipo").select("user_id,nombre,aprobado,created_at").order("created_at",{ascending:false});if(error){el.innerHTML=`<div class="empty">No se pudieron cargar los miembros: ${safeText(error.message)}</div>`;return;}const pending=(data||[]).filter(m=>!m.aprobado);el.innerHTML=pending.length?pending.map(m=>`<article class="match-admin"><strong>${safeText(m.nombre)}</strong><p>Solicitud de acceso al equipo</p><div class="admin-actions"><button class="success" data-member-action="approve" data-id="${safeText(m.user_id)}">APROBAR MIEMBRO</button></div></article>`).join(""):'<div class="empty">No hay solicitudes de acceso pendientes.</div>';}
+$("adminDashboard").addEventListener("click",async e=>{const matchBtn=e.target.closest("button[data-match-action]");const memberBtn=e.target.closest("button[data-member-action]");const b=e.target.closest("button[data-action]");if(!matchBtn&&!memberBtn&&!b)return;const target=matchBtn||memberBtn||b;target.disabled=true;try{let result;if(matchBtn){const estado=matchBtn.dataset.matchAction;result=await supabaseClient.from("solicitudes_partidos").update({estado}).eq("id",matchBtn.dataset.id);if(result.error)throw result.error;await loadMatchRequests();}else if(memberBtn){result=await supabaseClient.from("miembros_equipo").update({aprobado:true}).eq("user_id",memberBtn.dataset.id);if(result.error)throw result.error;await loadMemberRequests();}else{const id=b.dataset.id,action=b.dataset.action;if(action==="approve")result=await supabaseClient.from("jugadores").update({estado:"aprobado"}).eq("id",id);if(action==="reject")result=await supabaseClient.from("jugadores").update({estado:"rechazado"}).eq("id",id);if(action==="captain"){const {data:current,error}=await supabaseClient.from("jugadores").select("es_capitan").eq("id",id).single();if(error)throw error;if(current?.es_capitan)result=await supabaseClient.from("jugadores").update({es_capitan:false}).eq("id",id);else{const {error:clearError}=await supabaseClient.from("jugadores").update({es_capitan:false}).eq("estado","aprobado");if(clearError)throw clearError;result=await supabaseClient.from("jugadores").update({es_capitan:true}).eq("id",id);}}if(action==="starter"){const {data:current,error}=await supabaseClient.from("jugadores").select("titular").eq("id",id).single();if(error)throw error;result=await supabaseClient.from("jugadores").update({titular:!current?.titular}).eq("id",id);}if(action==="delete"){if(!confirm("¿Eliminar este jugador definitivamente?"))return;result=await supabaseClient.from("jugadores").delete().eq("id",id);}if(result?.error)throw result.error;await loadAdminLists();await loadRoster();}}catch(err){showStatus("adminStatus","No se pudo completar la acción: "+err.message,true);}finally{target.disabled=false;}});
+$("refreshAdmin").addEventListener("click",async()=>{await loadAdminLists();await loadAdminFeatures();});
+$("logoutButton").addEventListener("click",async()=>{await supabaseClient.auth.signOut();$("adminDashboard").hidden=true;$("loginForm").hidden=false;showStatus("adminStatus","Sesión cerrada correctamente.");});
+supabaseClient.auth.onAuthStateChange((event,session)=>{if(event==="SIGNED_IN"||event==="SIGNED_OUT")setTimeout(routeSession,0);});
+supabaseClient.auth.getSession().then(async({data,error})=>{if(error){showStatus("adminStatus","No se pudo comprobar la sesión: "+error.message,true);return;}if(data.session)await routeSession();});
+loadRoster();
+supabaseClient.channel("jugadores-live")
+ .on("postgres_changes",{event:"*",schema:"public",table:"jugadores"},()=>loadRoster())
+ .subscribe((status,error)=>{if(error)console.warn("Canal en tiempo real de jugadores:",error);if(status==="CHANNEL_ERROR"||status==="TIMED_OUT")console.warn("La actualización en vivo de la plantilla no está disponible; la carga inicial sigue funcionando.",status);});
+
+
+// ===== FUNCIONES NUEVAS LGG =====
+const MEDIA_BUCKET="lgg-media";
+let lggPlayers=[];
+function mediaExt(file){return fileExt(file);}
+async function uploadMedia(file,folder){if(!file)return null;if(file.size>5*1024*1024)throw new Error("Cada imagen debe pesar máximo 5 MB.");if(!["image/jpeg","image/png","image/webp"].includes(file.type))throw new Error("Usa JPG, PNG o WebP.");const path=`${folder}/${crypto.randomUUID()}.${mediaExt(file)}`;const {error}=await supabaseClient.storage.from(MEDIA_BUCKET).upload(path,file,{upsert:false,contentType:file.type,cacheControl:"3600"});if(error)throw error;return supabaseClient.storage.from(MEDIA_BUCKET).getPublicUrl(path).data.publicUrl;}
+function statTile(value,label){return `<div class="stat-tile"><strong>${Number(value||0)}</strong><span>${safeText(label)}</span></div>`;}
+async function loadTeamStats(){const box=$("teamStats");if(!box)return;const {data,error}=await supabaseClient.from("lgg_estadisticas_equipo").select("*").single();if(error){box.innerHTML='<div class="empty">Ejecuta primero el SQL de actualización para activar las estadísticas.</div>';return;}box.innerHTML=statTile(data.partidos_jugados,"Partidos jugados")+statTile(data.ganados,"Ganados")+statTile(data.empatados,"Empatados")+statTile(data.perdidos,"Perdidos")+statTile(data.goles_favor,"Goles a favor")+statTile(data.goles_contra,"Goles en contra");}
+async function loadPlayerStats(){const box=$("playerStats"),rank=$("topScorers");if(!box)return;const {data,error}=await supabaseClient.from("lgg_estadisticas_jugadores").select("*").order("goles",{ascending:false});if(error){box.innerHTML='<div class="empty">Las estadísticas aparecerán después de ejecutar el SQL.</div>';return;}const players=data||[];rank.innerHTML=players.filter(p=>p.goles>0).slice(0,10).map((p,i)=>`<div class="rank-row"><b>${["🥇","🥈","🥉"][i]||i+1}</b><img src="${safeText(p.foto_url||"")}" alt=""><div><b>${safeText(p.nombre)}</b><small style="display:block;color:#bcb4c6">#${safeText(p.numero)}</small></div><strong>${p.goles} ⚽</strong></div>`).join("")||'<div class="empty">Todavía no hay goles registrados.</div>';
+box.innerHTML=players.map(p=>`<article class="match-admin" style="margin-bottom:10px"><b>${safeText(p.nombre)} · #${safeText(p.numero)} · ${safeText(p.posicion)}</b><p>Partidos: ${p.partidos_jugados} · G: ${p.ganados} · E: ${p.empatados} · P: ${p.perdidos}</p><p>Goles: ${p.goles} · Asistencias: ${p.asistencias} · Amarillas: ${p.amarillas} · Rojas: ${p.rojas}</p>${p.posicion==="Arquero"?`<p>🧤 Atajadas: ${p.atajadas} · Goles recibidos: ${p.goles_recibidos} · Vallas invictas: ${p.vallas_invictas}</p>`:""}<p>Jugador del partido: ${p.premios_jugador_partido}</p><button class="player-share" data-share-player="${p.jugador_id}">COMPARTIR FICHA</button></article>`).join("")||'<div class="empty">Aún no hay jugadores aprobados.</div>';
+}
+async function loadMatchesPublic(){const el=$("matchesPublic");if(!el)return;const {data,error}=await supabaseClient.from("lgg_partidos").select("*").in("estado",["programado","jugado"]).order("fecha",{ascending:false});if(error){el.innerHTML='<div class="empty">No se pudo cargar el calendario. Ejecuta el SQL de actualización.</div>';return;}const rows=data||[];const mvpIds=[...new Set(rows.map(m=>m.jugador_partido_id).filter(Boolean))];let mvpNames={};if(mvpIds.length){const {data:mp}=await supabaseClient.from("jugadores").select("id,nombre").in("id",mvpIds);(mp||[]).forEach(x=>mvpNames[x.id]=x.nombre);}el.innerHTML=rows.map(m=>`<article class="match-card"><div class="match-head"><span>${m.estado==="jugado"?"RESULTADO FINAL":"PRÓXIMO PARTIDO"}</span><span>${safeText(m.fecha)} ${safeText(String(m.hora||"").slice(0,5))}</span></div><div class="match-score"><div class="match-team"><svg viewBox="0 0 100 112" width="58" height="58" role="img" aria-label="Escudo LGG"><path d="M50 4 L91 19 V57 Q87 84 50 106 Q13 84 9 57 V19Z" fill="#160d25" stroke="#c084fc" stroke-width="4"/><path d="M50 25 L55 42 L73 42 L59 53 L64 71 L50 60 L36 71 L41 53 L27 42 L45 42Z" fill="#c084fc"/><text x="50" y="87" fill="#fff" font-size="14" font-weight="bold" text-anchor="middle">LGG</text></svg><img src="${safeText(window.LGG_PERSONAL_LOGO||"")}" onerror="this.style.visibility='hidden'" alt="Logo personal"><b>LOS GINECÓLOGOS DEL GOL</b><small>Tu logo + escudo LGG</small></div><div class="score">${m.estado==="jugado"?`${m.goles_lgg} - ${m.goles_rival}`:"VS"}</div><div class="match-team"><img src="${safeText(m.rival_logo_url||"")}" onerror="this.style.visibility='hidden'" alt="Escudo rival"><b>${safeText(m.rival)}</b></div></div><div class="match-meta">📍 ${safeText(m.lugar||"Lugar por confirmar")} ${m.notas?" · "+safeText(m.notas):""}</div>${m.jugador_partido_id&&mvpNames[m.jugador_partido_id]?`<div class="match-meta">⭐ Jugador del partido: ${safeText(mvpNames[m.jugador_partido_id])}</div>`:""}<div class="goal-list" id="goals-${m.id}">${m.estado==="jugado"?"Cargando goleadores...":"Partido pendiente"}</div></article>`).join("")||'<div class="empty">Todavía no hay partidos publicados.</div>';
+for(const m of rows.filter(x=>x.estado==="jugado")){const {data:g}=await supabaseClient.from("lgg_goles").select("equipo,minuto,jugador_id").eq("partido_id",m.id).order("created_at");const ids=[...new Set((g||[]).map(x=>x.jugador_id).filter(Boolean))];let names={};if(ids.length){const {data:pp}=await supabaseClient.from("jugadores").select("id,nombre").in("id",ids);(pp||[]).forEach(x=>names[x.id]=x.nombre);}const goalBox=$("goals-"+m.id);if(goalBox)goalBox.innerHTML=(g||[]).map(x=>`⚽ ${safeText(x.equipo==="lgg"?(names[x.jugador_id]||"LGG"):"Rival")} ${x.minuto?"· "+safeText(x.minuto)+"'":""}`).join("<br>")||"Goles sin detalle individual.";}
+}
+async function loadNews(){const el=$("newsPublic");if(!el)return;const {data,error}=await supabaseClient.from("lgg_noticias").select("*").eq("publicada",true).order("created_at",{ascending:false});if(error){el.innerHTML='<div class="empty">Noticias aún no disponibles.</div>';return;}el.innerHTML=(data||[]).map(n=>`<article class="card">${n.imagen_url?`<img src="${safeText(n.imagen_url)}" style="width:100%;height:150px;object-fit:cover;border-radius:9px;margin-bottom:12px">`:""}<h3>${safeText(n.titulo)}</h3><p>${safeText(n.contenido)}</p><small style="color:#a99bb8">${safeText(String(n.created_at).slice(0,10))}</small></article>`).join("")||'<div class="empty">No hay noticias publicadas.</div>';}
+async function loadSponsors(){const el=$("sponsorsPublic");if(!el)return;const {data,error}=await supabaseClient.from("lgg_patrocinadores").select("*").eq("activo",true).order("nombre");if(error){el.innerHTML='<div class="empty">Patrocinadores aún no disponibles.</div>';return;}el.innerHTML=(data||[]).map(x=>`<article class="card">${x.logo_url?`<img src="${safeText(x.logo_url)}" style="width:100%;height:100px;object-fit:contain;margin-bottom:10px">`:""}<h3>${safeText(x.nombre)}</h3>${x.enlace?`<a href="${safeText(x.enlace)}" target="_blank" rel="noopener" style="color:#d8b4fe">Visitar ↗</a>`:""}</article>`).join("")||'<div class="empty">Próximamente anunciaremos nuestros patrocinadores.</div>';}
+async function loadGallery(){const el=$("galleryPublic");if(!el)return;const {data,error}=await supabaseClient.from("lgg_galeria").select("*,lgg_partidos(rival,fecha)").order("created_at",{ascending:false});if(error){el.innerHTML='<div class="empty">Galería aún no disponible.</div>';return;}const rows=data||[];const groups={};rows.forEach(x=>{const k=x.partido_id||"otros";(groups[k]??=[]).push(x);});el.innerHTML=Object.values(groups).map(g=>`<h3 class="group-title">${safeText(g[0].lgg_partidos?.rival?"Partido vs. "+g[0].lgg_partidos.rival:"Fotografías de partidos")} ${g[0].lgg_partidos?.fecha?"· "+safeText(g[0].lgg_partidos.fecha):""}</h3><div class="photo-grid">${g.map(x=>`<a href="${safeText(x.imagen_url)}" target="_blank"><img src="${safeText(x.imagen_url)}" alt="${safeText(x.descripcion||"Foto del partido")}" loading="lazy"></a>`).join("")}</div>`).join("")||'<div class="empty">Todavía no hay fotografías de partidos.</div>';}
+async function loadFoundation(){const {data}=await supabaseClient.from("lgg_configuracion").select("clave,valor").in("clave",["fecha_fundacion","logo_personal_url"]);const cfg=Object.fromEntries((data||[]).map(x=>[x.clave,x.valor]));window.LGG_PERSONAL_LOGO=cfg.logo_personal_url||"";const counter=$("foundationCounter"),label=$("foundationDateLabel");if(cfg.fecha_fundacion){const start=new Date(cfg.fecha_fundacion+"T00:00:00");const days=Math.max(0,Math.floor((new Date()-start)/86400000));if(counter)counter.textContent=days.toLocaleString("es-CO")+" días";if(label)label.textContent="Desde el "+cfg.fecha_fundacion;} }
+async function loadPublicFeatures(){await Promise.all([loadTeamStats(),loadPlayerStats(),loadMatchesPublic(),loadNews(),loadSponsors(),loadGallery(),loadFoundation()]);}
+async function loadAdminFeatures(){const {data,error}=await supabaseClient.from("jugadores").select("id,nombre,numero,posicion").eq("estado","aprobado").order("numero");if(error)throw error;lggPlayers=data||[];const opts=lggPlayers.map(p=>`<option value="${p.id}">${safeText(p.nombre)} (#${p.numero}) - ${safeText(p.posicion)}</option>`).join("");["admParticipants","admCalledPlayers"].forEach(id=>{if($(id))$(id).innerHTML=opts;});if($("admMvp"))$("admMvp").innerHTML='<option value="">Sin elegir todavía</option>'+opts;const {data:matches}=await supabaseClient.from("lgg_partidos").select("id,rival,fecha").order("fecha",{ascending:false});const matchOpts=(matches||[]).map(m=>`<option value="${m.id}">${safeText(m.fecha)} · ${safeText(m.rival)}</option>`).join("");if($("admGalleryMatch"))$("admGalleryMatch").innerHTML=matchOpts;if($("admEditMatch"))$("admEditMatch").innerHTML='<option value="">Crear partido nuevo</option>'+matchOpts;await loadMatchesAdmin();await loadAttendanceAdmin();const {data:cfg}=await supabaseClient.from("lgg_configuracion").select("clave,valor").eq("clave","fecha_fundacion").maybeSingle();if(cfg&&$("admFoundationDate"))$("admFoundationDate").value=cfg.valor;}
+async function loadMatchesAdmin(){const el=$("matchesAdminList");if(!el)return;const {data,error}=await supabaseClient.from("lgg_partidos").select("*").order("fecha",{ascending:false});if(error){el.textContent=error.message;return;}el.innerHTML=(data||[]).map(m=>`<article class="match-admin"><b>${safeText(m.rival)} · ${safeText(m.fecha)}</b><p>${m.estado==="jugado"?`${m.goles_lgg} - ${m.goles_rival}`:"Programado"} · ${safeText(m.lugar||"")}</p><div class="admin-actions"><button class="danger" data-delete-match="${m.id}">ELIMINAR</button></div></article>`).join("")||'<div class="empty">No hay partidos registrados.</div>';}
+async function loadAttendanceAdmin(){const el=$("attendanceAdmin");if(!el)return;const {data:cs}=await supabaseClient.from("lgg_convocatorias").select("id,titulo,fecha").eq("activa",true).order("fecha",{ascending:false});if(!cs?.length){el.innerHTML='<div class="empty">Aún no hay convocatorias.</div>';return;}let html="";for(const c of cs){const {data:ps}=await supabaseClient.from("lgg_convocados").select("id,asistencia,jugadores(nombre,numero)").eq("convocatoria_id",c.id);html+=`<div class="match-admin"><b>${safeText(c.titulo)} · ${safeText(c.fecha)}</b>`+(ps||[]).map(x=>`<p>${safeText(x.jugadores?.nombre||"Jugador")} — <select data-attendance="${x.id}"><option value="pendiente" ${x.asistencia==="pendiente"?"selected":""}>Pendiente</option><option value="confirmo" ${x.asistencia==="confirmo"?"selected":""}>Confirmó</option><option value="no_asiste" ${x.asistencia==="no_asiste"?"selected":""}>No asiste</option></select></p>`).join("")+`</div>`;}el.innerHTML=html;}
+async function saveAdminMatch(){const rival=$("admRival").value.trim(),fecha=$("admMatchDate").value;if(!rival||!fecha)throw new Error("Completa rival y fecha.");const editId=$("admEditMatch").value;let logo=await uploadMedia($("admRivalLogo").files[0],"escudos-rivales");if(editId&&!logo){const {data:oldMatch}=await supabaseClient.from("lgg_partidos").select("rival_logo_url").eq("id",editId).single();logo=oldMatch?.rival_logo_url||null;}const status=$("admMatchStatus").value;const payload={rival,rival_logo_url:logo,fecha,hora:$("admMatchTime").value||null,jugador_partido_id:$("admMvp").value?$("admMvp").value:null,lugar:$("admMatchPlace").value.trim(),estado:status,goles_lgg:Number($("admGoalsLGG").value||0),goles_rival:Number($("admGoalsRival").value||0),notas:$("admMatchNotes").value.trim()};let match;if(editId){const {data,error}=await supabaseClient.from("lgg_partidos").update(payload).eq("id",editId).select().single();if(error)throw error;match=data;await supabaseClient.from("lgg_goles").delete().eq("partido_id",editId);await supabaseClient.from("lgg_participaciones").delete().eq("partido_id",editId);}else{const {data,error}=await supabaseClient.from("lgg_partidos").insert(payload).select().single();if(error)throw error;match=data;}
+const selected=[...$("admParticipants").selectedOptions].map(o=>o.value);const mvpSelected=$("admMvp").value?$("admMvp").value:null;if(mvpSelected&&!selected.includes(mvpSelected))selected.push(mvpSelected);$("admGoalLines").value.split(/\n/).map(x=>x.trim()).filter(Boolean).forEach(line=>{const parts=line.split("|").map(x=>x.trim());const scorer=lggPlayers.find(x=>x.nombre.toLowerCase()===parts[0].toLowerCase());if(scorer&&!selected.includes(scorer.id))selected.push(scorer.id);const assist=lggPlayers.find(x=>x.nombre.toLowerCase()===(parts[2]||"").toLowerCase());if(assist&&!selected.includes(assist.id))selected.push(assist.id);});const statMap={};$("admPlayerLines").value.split(/\n/).map(x=>x.trim()).filter(Boolean).forEach(line=>{const a=line.split("|").map(x=>x.trim());const p=lggPlayers.find(x=>x.nombre.toLowerCase()===a[0].toLowerCase());if(p)statMap[p.id]={atajadas:Number(a[1]||0),goles_recibidos:Number(a[2]||0),amarillas:Number(a[3]||0),rojas:Number(a[4]||0)};});Object.keys(statMap).forEach(id=>{const n=id;if(!selected.includes(n))selected.push(n);});
+if(status==="jugado"&&selected.length){const mvpId=mvpSelected;const rows=selected.map(id=>({partido_id:match.id,jugador_id:id,participo:true,jugador_del_partido:id===mvpId,...(statMap[id]||{})}));const {error:e2}=await supabaseClient.from("lgg_participaciones").insert(rows);if(e2)throw e2;}
+const goalRows=[];$("admGoalLines").value.split(/\n/).map(x=>x.trim()).filter(Boolean).forEach(line=>{const a=line.split("|").map(x=>x.trim());if(a[0].toUpperCase()==="RIVAL"){goalRows.push({partido_id:match.id,equipo:"rival",minuto:a[1]||null});}else{const p=lggPlayers.find(x=>x.nombre.toLowerCase()===a[0].toLowerCase());if(p)goalRows.push({partido_id:match.id,equipo:"lgg",jugador_id:p.id,minuto:a[1]||null,asistencia_jugador_id:lggPlayers.find(x=>x.nombre.toLowerCase()===(a[2]||"").toLowerCase())?.id||null});}});if(goalRows.length){const {error:e3}=await supabaseClient.from("lgg_goles").insert(goalRows);if(e3)throw e3;}
+$("admRival").value="";$("admGoalLines").value="";$("admPlayerLines").value="";$("admEditMatch").value="";await loadAdminFeatures();await loadPublicFeatures();showStatus("matchAdminStatus","Partido guardado correctamente.");}
+async function saveAdminCall(){const titulo=$("admCallTitle").value.trim(),fecha=$("admCallDate").value;if(!titulo||!fecha)throw new Error("Escribe título y fecha.");const {data:c,error}=await supabaseClient.from("lgg_convocatorias").insert({titulo,fecha,hora:$("admCallTime").value||null,lugar:$("admCallPlace").value.trim(),mensaje:$("admCallMessage").value.trim()}).select().single();if(error)throw error;const ids=[...$("admCalledPlayers").selectedOptions].map(o=>o.value);if(ids.length){const {error:e}=await supabaseClient.from("lgg_convocados").insert(ids.map(jugador_id=>({convocatoria_id:c.id,jugador_id})));if(e)throw e;}await loadAttendanceAdmin();showStatus("callAdminStatus","Convocatoria publicada.");}
+async function saveAdminNews(){const titulo=$("admNewsTitle").value.trim(),contenido=$("admNewsBody").value.trim();if(!titulo||!contenido)throw new Error("Completa título y contenido.");const image=await uploadMedia($("admNewsImage").files[0],"noticias");const {error}=await supabaseClient.from("lgg_noticias").insert({titulo,contenido,imagen_url:image});if(error)throw error;await loadNews();showStatus("newsAdminStatus","Noticia publicada.");}
+async function saveAdminSponsor(){const nombre=$("admSponsorName").value.trim();if(!nombre)throw new Error("Escribe el nombre del patrocinador.");const logo=await uploadMedia($("admSponsorLogo").files[0],"patrocinadores");const {error}=await supabaseClient.from("lgg_patrocinadores").insert({nombre,logo_url:logo,enlace:$("admSponsorLink").value.trim()||null});if(error)throw error;await loadSponsors();showStatus("sponsorAdminStatus","Patrocinador guardado.");}
+async function saveAdminGallery(){const files=[...$("admGalleryFiles").files];if(!files.length)throw new Error("Selecciona al menos una foto.");const partido_id=$("admGalleryMatch").value||null;for(const f of files){const url=await uploadMedia(f,"galeria-partidos");const {error}=await supabaseClient.from("lgg_galeria").insert({partido_id,imagen_url:url,descripcion:$("admGalleryCaption").value.trim()});if(error)throw error;}await loadGallery();showStatus("galleryAdminStatus",`${files.length} fotografía(s) subidas.`);}
+async function saveAdminIdentity(){const fecha=$("admFoundationDate").value;if(fecha){const {error}=await supabaseClient.from("lgg_configuracion").upsert({clave:"fecha_fundacion",valor:fecha,updated_at:new Date().toISOString()});if(error)throw error;}const file=$("admPersonalLogo").files[0];if(file){const url=await uploadMedia(file,"identidad");const {error}=await supabaseClient.from("lgg_configuracion").upsert({clave:"logo_personal_url",valor:url,updated_at:new Date().toISOString()});if(error)throw error;}await loadFoundation();await loadMatchesPublic();showStatus("identityAdminStatus","Identidad actualizada.");}
+$("admEditMatch")?.addEventListener("change",async()=>{const id=$("admEditMatch").value;if(!id)return;const {data:m}=await supabaseClient.from("lgg_partidos").select("*").eq("id",id).single();if(!m)return;$("admRival").value=m.rival;$("admMatchDate").value=m.fecha;$("admMatchTime").value=m.hora||"";$("admMatchPlace").value=m.lugar||"";$("admGoalsLGG").value=m.goles_lgg;$("admGoalsRival").value=m.goles_rival;$("admMatchStatus").value=m.estado;$("admMatchNotes").value=m.notas||"";$("admMvp").value=m.jugador_partido_id||"";const {data:parts}=await supabaseClient.from("lgg_participaciones").select("jugador_id,atajadas,goles_recibidos,amarillas,rojas").eq("partido_id",id);[...$("admParticipants").options].forEach(o=>o.selected=(parts||[]).some(x=>String(x.jugador_id)===o.value));$("admPlayerLines").value=(parts||[]).map(x=>{const pl=lggPlayers.find(y=>String(y.id)===String(x.jugador_id));return pl?`${pl.nombre} | ${x.atajadas} | ${x.goles_recibidos} | ${x.amarillas} | ${x.rojas}`:""}).filter(Boolean).join("\n");const {data:goals}=await supabaseClient.from("lgg_goles").select("equipo,jugador_id,minuto,asistencia_jugador_id").eq("partido_id",id);$("admGoalLines").value=(goals||[]).map(x=>{if(x.equipo==="rival")return `RIVAL | ${x.minuto||""}`;const pl=lggPlayers.find(y=>String(y.id)===String(x.jugador_id)),as=lggPlayers.find(y=>String(y.id)===String(x.asistencia_jugador_id));return pl?`${pl.nombre} | ${x.minuto||""} | ${as?.nombre||""}`:""}).filter(Boolean).join("\n");});
+$("saveMatchAdmin")?.addEventListener("click",async()=>{try{await saveAdminMatch();}catch(e){showStatus("matchAdminStatus",e.message,true);}});
+$("saveCallAdmin")?.addEventListener("click",async()=>{try{await saveAdminCall();}catch(e){showStatus("callAdminStatus",e.message,true);}});
+$("saveNewsAdmin")?.addEventListener("click",async()=>{try{await saveAdminNews();}catch(e){showStatus("newsAdminStatus",e.message,true);}});
+$("saveSponsorAdmin")?.addEventListener("click",async()=>{try{await saveAdminSponsor();}catch(e){showStatus("sponsorAdminStatus",e.message,true);}});
+$("saveGalleryAdmin")?.addEventListener("click",async()=>{try{await saveAdminGallery();}catch(e){showStatus("galleryAdminStatus",e.message,true);}});
+$("saveIdentityAdmin")?.addEventListener("click",async()=>{try{await saveAdminIdentity();}catch(e){showStatus("identityAdminStatus",e.message,true);}});
+$("adminDashboard")?.addEventListener("change",async e=>{const s=e.target.closest("select[data-attendance]");if(s){const {error}=await supabaseClient.from("lgg_convocados").update({asistencia:s.value}).eq("id",s.dataset.attendance);if(error)showStatus("adminStatus",error.message,true);}});
+$("adminDashboard")?.addEventListener("click",async e=>{const del=e.target.closest("button[data-delete-match]");if(del&&confirm("¿Eliminar este partido y sus estadísticas asociadas?")){const {error}=await supabaseClient.from("lgg_partidos").delete().eq("id",del.dataset.deleteMatch);if(error)showStatus("adminStatus",error.message,true);else{await loadAdminFeatures();await loadPublicFeatures();}}});
+$("playerStats")?.addEventListener("click",async e=>{const b=e.target.closest("button[data-share-player]");if(!b)return;const {data:p}=await supabaseClient.from("lgg_estadisticas_jugadores").select("*").eq("jugador_id",b.dataset.sharePlayer).single();if(!p)return;const txt=`${p.nombre} #${p.numero} | ${p.posicion}\nPartidos: ${p.partidos_jugados}\nGoles: ${p.goles} | Asistencias: ${p.asistencias}\nVictorias: ${p.ganados} | Empates: ${p.empatados} | Derrotas: ${p.perdidos}${p.posicion==="Arquero"?`\nAtajadas: ${p.atajadas} | Vallas invictas: ${p.vallas_invictas}`:""}\nLos Ginecólogos del Gol`;if(navigator.share){try{await navigator.share({title:"Ficha de jugador LGG",text:txt,url:location.href.split("#")[0]+"#estadisticas"});}catch(_){}}else if(navigator.clipboard){await navigator.clipboard.writeText(txt);alert("Ficha copiada para compartir.");}});
+loadPublicFeatures();
+
+// INTRO: se reproduce SIEMPRE al cargar o recargar la página.
+(function(){
+ const intro=$("introLGG");
+ if(!intro)return;
+ document.body.classList.add("intro-active");
+ const reduceMotion=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+ const duration=reduceMotion?500:3800;
+ window.setTimeout(()=>{
+   if(!intro.isConnected)return;
+   intro.classList.add("finished");
+   document.body.classList.remove("intro-active");
+   window.setTimeout(()=>intro.remove(),800);
+ },duration);
+})();
+</script>
+</body>
+</html>
