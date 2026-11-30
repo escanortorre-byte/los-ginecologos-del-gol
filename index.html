@@ -49,7 +49,7 @@ input[type=file]{padding:10px}small.hint{color:#aaa;line-height:1.5}
 footer{text-align:center;padding:28px 15px;border-top:1px solid var(--line);color:#8f8499;font-size:12px;line-height:2}
 .footer-brand{display:flex;align-items:center;justify-content:center;gap:9px;margin-bottom:10px;color:#fff;font-weight:900}
 [hidden]{display:none!important}
-/* INTRO CINEMATOGRÁFICA */
+/* INTRO: se reproduce en cada carga o recarga */
 #introLGG{position:fixed;inset:0;z-index:99999;background:#05030a;display:flex;align-items:center;justify-content:center;overflow:hidden;opacity:1;transition:opacity .7s ease,visibility .7s ease}
 #introLGG img{width:100%;height:100%;object-fit:cover}
 #introLGG.finished{opacity:0;visibility:hidden;pointer-events:none}
@@ -62,7 +62,7 @@ body.intro-active{overflow:hidden}
 </head>
 <body>
 <div id="introLGG" aria-label="Presentación de Los Ginecólogos del Gol">
- <img src="intro_oficial_ginecologos.gif" alt="Escudo de Los Ginecólogos del Gol" onerror="document.getElementById('introLGG').remove()">
+ <img src="file_00000000b36081f69c4544ea7df64e8f.gif" alt="Presentación de Los Ginecólogos del Gol" onerror="document.getElementById('introLGG').remove()">
 </div>
 <header>
  <div class="brand">
@@ -191,18 +191,17 @@ supabaseClient.auth.onAuthStateChange((event,session)=>{if(event==="SIGNED_IN"||
 supabaseClient.auth.getSession().then(async({data,error})=>{if(error){showStatus("adminStatus","No se pudo comprobar la sesión: "+error.message,true);return;}if(data.session)await routeSession();});
 loadRoster();supabaseClient.channel("jugadores-live").on("postgres_changes",{event:"*",schema:"public",table:"jugadores"},()=>loadRoster()).subscribe();
 
-// INTRO: se muestra una vez por pestaña/sesión y luego deja entrar a la web.
+// INTRO: se reproduce SIEMPRE al cargar o recargar la página.
 (function(){
  const intro=$("introLGG");
  if(!intro)return;
- if(sessionStorage.getItem("lgg_intro_vista")==="1"){intro.remove();return;}
  document.body.classList.add("intro-active");
  const reduceMotion=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
  const duration=reduceMotion?500:3800;
  window.setTimeout(()=>{
+   if(!intro.isConnected)return;
    intro.classList.add("finished");
    document.body.classList.remove("intro-active");
-   sessionStorage.setItem("lgg_intro_vista","1");
    window.setTimeout(()=>intro.remove(),800);
  },duration);
 })();
