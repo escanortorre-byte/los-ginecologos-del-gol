@@ -1,1 +1,216 @@
 
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090711">
+<title>Los Ginecólogos del Gol | Oficial</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+ background:#090711;color:white;
+ font-family:Arial,sans-serif;
+}
+header{
+ position:sticky;top:0;z-index:10;
+ background:#0b0913ed;
+ border-bottom:1px solid #7829c8;
+ padding:18px 7%;
+ display:flex;justify-content:space-between;
+ align-items:center;gap:15px;
+}
+.logo{font-weight:900;letter-spacing:1px}
+.logo span{color:#ae64ff}
+nav{display:flex;gap:20px;flex-wrap:wrap}
+nav a{color:#ddd;text-decoration:none;font-size:13px}
+nav a:hover{color:#c17aff}
+.hero{
+ min-height:590px;padding:100px 8%;
+ display:flex;flex-direction:column;
+ justify-content:center;align-items:center;text-align:center;
+ background:radial-gradient(ellipse at center,#39105f 0%,#160d25 42%,#090711 78%);
+}
+.tag{
+ color:#d3a4ff;border:1px solid #9143d4;
+ padding:8px 16px;border-radius:30px;
+ font-size:11px;letter-spacing:3px;
+}
+h1{font-size:clamp(38px,8vw,76px);font-weight:1000;
+ margin:25px 0 12px;line-height:1.05}
+h1 span{color:#b76bff}
+.hero p{color:#c1b8cb;max-width:550px;line-height:1.7}
+.buttons{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:30px}
+.btn{
+ padding:15px 23px;border-radius:7px;
+ text-decoration:none;font-weight:bold;font-size:13px;
+ transition:.2s;display:inline-block
+}
+.primary{background:#8737d0;color:white}
+.secondary{border:1px solid #8c4cc0;color:white}
+.btn:hover{transform:translateY(-3px);filter:brightness(1.2)}
+section{padding:85px 8%}
+.section-title{text-align:center;margin-bottom:45px}
+.section-title small{color:#bb72ff;letter-spacing:3px}
+.section-title h2{font-size:35px;margin-top:12px}
+.section-title p{color:#aaa;margin-top:12px}
+.about{
+ display:grid;grid-template-columns:1fr 1fr;
+ gap:35px;align-items:center
+}
+.panel{
+ background:#151020;border:1px solid #38214e;
+ border-radius:15px;padding:30px
+}
+.panel h3{font-size:24px;margin-bottom:15px}
+.panel p{color:#bcb4c6;line-height:1.8}
+.stats{
+ display:grid;grid-template-columns:repeat(3,1fr);
+ gap:15px;margin-top:20px
+}
+.stat{
+ text-align:center;background:#171021;
+ border:1px solid #402457;padding:22px 8px;border-radius:10px
+}
+.stat strong{display:block;color:#c17aff;font-size:27px}
+.stat small{color:#aaa}
+.cards{
+ display:grid;grid-template-columns:repeat(3,1fr);gap:18px
+}
+.card{
+ padding:28px 20px;background:#151020;
+ border:1px solid #38214e;border-radius:12px;text-align:center
+}
+.card .symbol{font-size:35px;margin-bottom:15px}
+.card h3{margin-bottom:10px}
+.card p{color:#aaa;font-size:14px;line-height:1.6}
+.apply{
+ background:linear-gradient(120deg,#361052,#160d23);
+ border:1px solid #7741a1;border-radius:18px;
+ text-align:center;padding:55px 20px
+}
+.apply h2{font-size:32px;margin-bottom:15px}
+.apply p{color:#d0c3d8;line-height:1.7;margin-bottom:25px}
+.socials{display:flex;justify-content:center;gap:14px;flex-wrap:wrap}
+.socials a{
+ text-decoration:none;color:white;
+ border:1px solid #68408b;padding:15px 22px;
+ border-radius:8px;background:#171020
+}
+.socials a:hover{background:#54217d}
+footer{
+ text-align:center;padding:30px 15px;
+ border-top:1px solid #38214e;color:#8f8499;
+ font-size:12px;line-height:2
+}
+@media(max-width:700px){
+ header{padding:16px 5%;flex-direction:column}
+ nav{justify-content:center;gap:14px}
+ .hero{min-height:530px;padding:75px 6%}
+ section{padding:65px 6%}
+ .about{grid-template-columns:1fr}
+ .cards{grid-template-columns:1fr}
+ .stats{gap:8px}
+ .stat{padding:15px 5px}
+ .stat strong{font-size:22px}
+}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">LOS <span>GINECÓLOGOS</span> DEL GOL</div>
+ <nav>
+  <a href="#inicio">Inicio</a>
+  <a href="#equipo">El equipo</a>
+  <a href="#valores">Identidad</a>
+  <a href="#postulaciones">Postulaciones</a>
+  <a href="#redes">Redes</a>
+ </nav>
+</header>
+
+<main>
+<section class="hero" id="inicio">
+ <span class="tag">IBAGUÉ · TOLIMA · COLOMBIA</span>
+ <h1>NO JUGAMOS<br><span>PARA PARTICIPAR.</span></h1>
+ <p>Somos Los Ginecólogos del Gol. Un equipo, una identidad y una sola mentalidad: competir, crecer y dejar huella dentro de la cancha.</p>
+ <div class="buttons">
+  <a class="btn primary" href="#postulaciones">QUIERO SER PARTE</a>
+  <a class="btn secondary" href="#equipo">CONOCE EL EQUIPO</a>
+ </div>
+</section>
+
+<section id="equipo">
+ <div class="section-title">
+  <small>NUESTRA HISTORIA</small>
+  <h2>UN EQUIPO. UNA PASIÓN.</h2>
+  <p>Más que fútbol, somos una familia que compite unida.</p>
+ </div>
+ <div class="about">
+  <div class="panel">
+   <h3>La mentalidad Ginecólogos</h3>
+   <p>Nacimos con una idea clara: construir un equipo con identidad propia, disciplina, compañerismo y hambre de victoria. Cada partido es una oportunidad para demostrar quiénes somos.</p>
+  </div>
+  <div class="panel">
+   <h3>Nuestro objetivo</h3>
+   <p>Crecer como equipo, mejorar nuestro nivel futbolístico, participar en competencias y construir una comunidad alrededor de nuestra pasión por el fútbol.</p>
+  </div>
+ </div>
+</section>
+
+<section id="valores">
+ <div class="section-title">
+  <small>NUESTRA IDENTIDAD</small>
+  <h2>LO QUE NOS REPRESENTA</h2>
+ </div>
+ <div class="cards">
+  <div class="card">
+   <div class="symbol">⚽</div>
+   <h3>Competitividad</h3>
+   <p>Entrenamos y competimos para dar siempre lo mejor.</p>
+  </div>
+  <div class="card">
+   <div class="symbol">🤝</div>
+   <h3>Hermandad</h3>
+   <p>Dentro y fuera de la cancha, jugamos como uno solo.</p>
+  </div>
+  <div class="card">
+   <div class="symbol">🔥</div>
+   <h3>Disciplina</h3>
+   <p>El talento ayuda, pero la constancia marca la diferencia.</p>
+  </div>
+ </div>
+</section>
+
+<section id="postulaciones">
+ <div class="apply">
+  <h2>¿TIENES LO NECESARIO?</h2>
+  <p>Buscamos jugadores con actitud, compromiso y pasión por el fútbol.<br>Si quieres formar parte de este movimiento, este es tu momento.</p>
+  <a class="btn primary" href="https://chat.whatsapp.com/JfLHkCkf1iHLejI51bGhGj?s=cl&p=a&iam=2" target="_blank">POSTULARME AL EQUIPO</a>
+ </div>
+</section>
+
+<section id="redes">
+ <div class="section-title">
+  <small>SÍGUENOS</small>
+  <h2>EL MOVIMIENTO TAMBIÉN ESTÁ AFUERA</h2>
+  <p>Partidos, entrenamientos, contenido y todo lo que vivimos como equipo.</p>
+ </div>
+ <div class="socials">
+  <a href="https://www.instagram.com/los_ginecologosdelgol?dmpr=MTIyenhsZDhsNzh6Nw==" target="_blank">INSTAGRAM ↗</a>
+  <a href="https://www.tiktok.com/@losginecologosdelgol?_r=1&_t=ZS-9BpROiV" target="_blank">TIKTOK ↗</a>
+  <a href="https://chat.whatsapp.com/JfLHkCkf1iHLejI51bGhGj?s=cl&p=a&iam=2" target="_blank">WHATSAPP ↗</a>
+ </div>
+</section>
+</main>
+
+<footer>
+ LOS GINECÓLOGOS DEL GOL © 2026<br>
+ IBAGUÉ, TOLIMA · COLOMBIA<br>
+ UNA PASIÓN. UN EQUIPO. UNA IDENTIDAD.
+</footer>
+
+</body>
+</html>
+
