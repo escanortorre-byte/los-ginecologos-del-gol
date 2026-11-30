@@ -188,64 +188,151 @@ async function loadRoster(){
   s.innerHTML=bench.length?bench.map(playerCard).join(""):'<div class="empty">Aún no hay suplentes publicados.</div>';
  }catch(err){t.innerHTML='<div class="empty">No se pudo cargar la plantilla. Revisa la configuración de Supabase.</div>';s.innerHTML="";}
 }
+
 $("loginForm").addEventListener("submit",async(e)=>{
- e.preventDefault();$("loginButton").disabled=true;
+ e.preventDefault();
+ $("loginButton").disabled=true;
+ $("adminStatus").style.display="none";
  try{
-  const {error}=await supabaseClient.auth.signInWithPassword({email:$("adminEmail").value.trim(),password:$("adminPassword").value});
+  const {data,error}=await supabaseClient.auth.signInWithPassword({
+   email:$("adminEmail").value.trim(),
+   password:$("adminPassword").value
+  });
   if(error)throw error;
+  if(!data.user)throw new Error("Supabase inició sesión, pero no devolvió los datos del usuario.");
   await showAdmin();
- }catch(err){showStatus("adminStatus",err.message||"No se pudo iniciar sesión.",true);}
- finally{$("loginButton").disabled=false;}
+ }catch(err){
+  showStatus("adminStatus","Error al iniciar sesión: "+(err.message||"Error desconocido."),true);
+ }finally{
+  $("loginButton").disabled=false;
+ }
 });
+
+/* Devuelve el motivo exacto si la consulta de permisos falla. */
 async function isAdmin(){
- const {data:{user}}=await supabaseClient.auth.getUser();if(!user)return false;
- const {data,error}=await supabaseClient.from("admin_users").select("user_id").eq("user_id",user.id).maybeSingle();
- return !error&&!!data;
+ const {data:{user},error:userError}=await supabaseClient.auth.getUser();
+
+ if(userError){
+  return {ok:false,message:"Error al verificar la sesión: "+userError.message};
+ }
+ if(!user){
+  return {ok:false,message:"No hay una sesión activa. Inicia sesión nuevamente."};
+ }
+
+ const {data,error}=await supabaseClient
+  .from("admin_users")
+  .select("user_id")
+  .eq("user_id",user.id)
+  .maybeSingle();
+
+ if(error){
+  return {
+   ok:false,
+   message:"Error consultando admin_users: "+error.message+
+    (error.code?" (código "+error.code+")":"")
+  };
+ }
+ if(!data){
+  return {
+   ok:false,
+   message:"El usuario conectado no coincide con el administrador registrado. ID de sesión: "+user.id
+  };
+ }
+ return {ok:true,userId:user.id};
 }
+
 async function showAdmin(){
- if(!(await isAdmin())){await supabaseClient.auth.signOut();showStatus("adminStatus","Este usuario no tiene permisos de administrador. Agrégalo a admin_users siguiendo las instrucciones de configuración.",true);return;}
- $("loginForm").hidden=true;$("adminDashboard").hidden=false;$("adminStatus").style.display="none";await loadAdminLists();
+ const result=await isAdmin();
+ if(!result.ok){
+  $("adminDashboard").hidden=true;
+  $("loginForm").hidden=false;
+  showStatus("adminStatus",result.message,true);
+  return;
+ }
+ $("loginForm").hidden=true;
+ $("adminDashboard").hidden=false;
+ $("adminStatus").style.display="none";
+ await loadAdminLists();
 }
+
 async function loadAdminLists(){
  const pending=$("pendingList"),approved=$("approvedList");
- pending.innerHTML='<div class="empty">Cargando solicitudes...</div>';approved.innerHTML='<div class="empty">Cargando jugadores...</div>';
+ pending.innerHTML='<div class="empty">Cargando solicitudes...</div>';
+ approved.innerHTML='<div class="empty">Cargando jugadores...</div>';
  const {data,error}=await supabaseClient.from("jugadores").select("*").order("created_at",{ascending:false});
- if(error){pending.innerHTML=`<div class="empty">${safeText(error.message)}</div>`;return;}
+ if(error){
+  pending.innerHTML=`<div class="empty">${safeText(error.message)}</div>`;
+  approved.innerHTML="";
+  return;
+ }
  const pend=(data||[]).filter(p=>p.estado==="pendiente"),ok=(data||[]).filter(p=>p.estado==="aprobado");
  pending.innerHTML=pend.length?pend.map(adminCard).join(""):'<div class="empty">No hay solicitudes pendientes.</div>';
  approved.innerHTML=ok.length?ok.map(adminCard).join(""):'<div class="empty">Todavía no hay jugadores aprobados.</div>';
 }
+
 function adminCard(p){
  const pending=p.estado==="pendiente";
  return `<div class="admin-row"><img src="${safeText(p.foto_url||"")}" alt=""><div><strong>${safeText(p.nombre)} · #${safeText(p.numero)}</strong><p>${safeText(p.posicion)} · ${pending?"Pendiente":(p.es_capitan?"Capitán":"Aprobado")}</p></div><div class="admin-actions">${pending?`<button class="success" data-action="approve" data-id="${p.id}">APROBAR</button><button class="danger" data-action="reject" data-id="${p.id}">RECHAZAR</button>`:`<button class="neutral" data-action="captain" data-id="${p.id}">${p.es_capitan?"QUITAR CAPITÁN":"HACER CAPITÁN"}</button><button class="neutral" data-action="starter" data-id="${p.id}">${p.titular?"PASAR A SUPLENTES":"HACER TITULAR"}</button><button class="danger" data-action="delete" data-id="${p.id}">ELIMINAR</button>`}</div></div>`;
 }
+
 $("adminDashboard").addEventListener("click",async(e)=>{
- const b=e.target.closest("button[data-action]");if(!b)return;
- b.disabled=true;const id=b.dataset.id,action=b.dataset.action;
+ const b=e.target.closest("button[data-action]");
+ if(!b)return;
+ b.disabled=true;
+ const id=b.dataset.id,action=b.dataset.action;
  try{
   let result;
   if(action==="approve") result=await supabaseClient.from("jugadores").update({estado:"aprobado"}).eq("id",id);
   if(action==="reject") result=await supabaseClient.from("jugadores").update({estado:"rechazado"}).eq("id",id);
   if(action==="captain"){
-   const {data:current}=await supabaseClient.from("jugadores").select("es_capitan").eq("id",id).single();
-   if(current?.es_capitan) result=await supabaseClient.from("jugadores").update({es_capitan:false}).eq("id",id);
-   else {await supabaseClient.from("jugadores").update({es_capitan:false}).eq("estado","aprobado");result=await supabaseClient.from("jugadores").update({es_capitan:true}).eq("id",id);}
+   const {data:current,error:readError}=await supabaseClient.from("jugadores").select("es_capitan").eq("id",id).single();
+   if(readError)throw readError;
+   if(current?.es_capitan){
+    result=await supabaseClient.from("jugadores").update({es_capitan:false}).eq("id",id);
+   }else{
+    const {error:clearError}=await supabaseClient.from("jugadores").update({es_capitan:false}).eq("estado","aprobado");
+    if(clearError)throw clearError;
+    result=await supabaseClient.from("jugadores").update({es_capitan:true}).eq("id",id);
+   }
   }
   if(action==="starter"){
-   const {data:current}=await supabaseClient.from("jugadores").select("titular").eq("id",id).single();
+   const {data:current,error:readError}=await supabaseClient.from("jugadores").select("titular").eq("id",id).single();
+   if(readError)throw readError;
    result=await supabaseClient.from("jugadores").update({titular:!current?.titular}).eq("id",id);
   }
-  if(action==="delete"){if(!confirm("¿Eliminar este jugador definitivamente?"))return;result=await supabaseClient.from("jugadores").delete().eq("id",id);}
+  if(action==="delete"){
+   if(!confirm("¿Eliminar este jugador definitivamente?"))return;
+   result=await supabaseClient.from("jugadores").delete().eq("id",id);
+  }
   if(result?.error)throw result.error;
-  await loadAdminLists();await loadRoster();
- }catch(err){showStatus("adminStatus",err.message||"No se pudo completar la acción.",true);}
- finally{b.disabled=false;}
+  await loadAdminLists();
+  await loadRoster();
+ }catch(err){
+  showStatus("adminStatus",err.message||"No se pudo completar la acción.",true);
+ }finally{
+  b.disabled=false;
+ }
 });
+
 $("refreshAdmin").addEventListener("click",loadAdminLists);
-$("logoutButton").addEventListener("click",async()=>{await supabaseClient.auth.signOut();$("adminDashboard").hidden=true;$("loginForm").hidden=false;});
-supabaseClient.auth.getSession().then(async({data})=>{if(data.session)await showAdmin();});
+$("logoutButton").addEventListener("click",async()=>{
+ await supabaseClient.auth.signOut();
+ $("adminDashboard").hidden=true;
+ $("loginForm").hidden=false;
+ showStatus("adminStatus","Sesión cerrada correctamente.");
+});
+
+supabaseClient.auth.getSession().then(async({data,error})=>{
+ if(error){
+  showStatus("adminStatus","No se pudo comprobar la sesión: "+error.message,true);
+  return;
+ }
+ if(data.session)await showAdmin();
+});
 loadRoster();
-supabaseClient.channel("jugadores-live").on("postgres_changes",{event:"*",schema:"public",table:"jugadores"},()=>loadRoster()).subscribe();
+supabaseClient.channel("jugadores-live")
+ .on("postgres_changes",{event:"*",schema:"public",table:"jugadores"},()=>loadRoster())
+ .subscribe();
 </script>
 </body>
 </html>
