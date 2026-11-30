@@ -10,66 +10,86 @@
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{background:var(--bg);color:#fff;font-family:Arial,sans-serif}
-header{position:sticky;top:0;z-index:10;background:#0b0913ed;border-bottom:1px solid #7829c8;padding:16px 6%;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
-.logo{font-weight:900;letter-spacing:1px}.logo span{color:var(--light)}
-nav{display:flex;gap:17px;flex-wrap:wrap}nav a{color:#ddd;text-decoration:none;font-size:13px}nav a:hover{color:var(--light)}
-.hero{min-height:560px;padding:90px 7%;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;background:radial-gradient(ellipse at center,#39105f 0%,#160d25 42%,#090711 78%)}
+header{position:sticky;top:0;z-index:10;background:#0b0913ed;border-bottom:1px solid #7829c8;padding:12px 5%;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px}.logo-mark{width:43px;height:48px;flex:none}.logo{font-weight:900;letter-spacing:1px;font-size:14px}.logo span{color:var(--light)}
+nav{display:flex;gap:15px;flex-wrap:wrap}nav a{color:#ddd;text-decoration:none;font-size:12px}nav a:hover{color:var(--light)}
+.hero{min-height:550px;padding:75px 7%;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;background:radial-gradient(ellipse at center,#39105f 0%,#160d25 42%,#090711 78%)}
+.hero .logo-mark{width:112px;height:126px;margin-bottom:18px;filter:drop-shadow(0 0 18px #a855f788)}
 .tag{color:#d3a4ff;border:1px solid #9143d4;padding:8px 16px;border-radius:30px;font-size:11px;letter-spacing:3px}
-h1{font-size:clamp(38px,8vw,76px);font-weight:1000;margin:25px 0 12px;line-height:1.05}h1 span{color:#b76bff}
+h1{font-size:clamp(38px,8vw,76px);font-weight:1000;margin:22px 0 12px;line-height:1.05}h1 span{color:#b76bff}
 .hero p{color:#c1b8cb;max-width:620px;line-height:1.7}
 .buttons,.actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:24px}
 .btn,button{border:0;padding:13px 19px;border-radius:7px;text-decoration:none;font-weight:bold;font-size:13px;cursor:pointer;display:inline-block}
 .primary{background:#8737d0;color:#fff}.secondary{border:1px solid #8c4cc0;color:#fff;background:transparent}
 .btn:hover,button:hover{filter:brightness(1.15)}
-section{padding:75px 7%}.section-title{text-align:center;margin-bottom:35px}.section-title small{color:#bb72ff;letter-spacing:3px}.section-title h2{font-size:clamp(25px,4vw,36px);margin-top:10px}.section-title p{color:#aaa;margin-top:10px}
+section{padding:70px 7%}.section-title{text-align:center;margin-bottom:32px}.section-title small{color:#bb72ff;letter-spacing:3px}.section-title h2{font-size:clamp(25px,4vw,36px);margin-top:10px}.section-title p{color:#aaa;margin-top:10px;line-height:1.6}
 .about,.cards,.roster{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px}
-.panel,.card,.player-card,.form-panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:24px}
+.panel,.card,.player-card,.form-panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px}
 .panel h3,.card h3{margin-bottom:12px}.panel p,.card p{color:var(--muted);line-height:1.7;font-size:14px}
 .card{text-align:center}.card .symbol{font-size:32px;margin-bottom:12px}
-.form-panel{max-width:720px;margin:auto}
+.form-panel{max-width:760px;margin:auto}
 form{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .field{display:flex;flex-direction:column;gap:7px}.field.full{grid-column:1/-1}
 label{font-size:13px;color:#e7d9f5}
 input,select{width:100%;padding:13px;border-radius:8px;border:1px solid #51356a;background:#0e0a16;color:#fff;font-size:15px}
 input[type=file]{padding:10px}
 small.hint{color:#aaa;line-height:1.5}
-.preview{display:none;width:110px;height:110px;object-fit:cover;border-radius:12px;border:2px solid var(--purple)}
+.preview{display:none;width:100px;height:100px;object-fit:cover;border-radius:12px;border:2px solid var(--purple)}
 .status{margin-top:15px;padding:12px;border-radius:8px;background:#21152d;color:#e9d5ff;display:none;line-height:1.5}
 .player-card{padding:0;overflow:hidden;text-align:center}
-.player-card img{width:100%;height:190px;object-fit:cover;background:#21152d;display:block}
-.player-info{padding:16px}.number{font-size:30px;font-weight:900;color:#c084fc}.player-info h3{margin:5px 0}.position{font-size:12px;color:#cbb4e2;text-transform:uppercase;letter-spacing:1px}
-.captain{display:inline-block;margin-top:9px;padding:5px 9px;background:#4c2b0b;color:#ffd78a;border-radius:20px;font-size:11px;font-weight:bold}
+.player-card img{width:100%;height:118px;object-fit:cover;object-position:center 35%;background:#21152d;display:block}
+.player-info{padding:13px}.number{font-size:25px;font-weight:900;color:#c084fc}.player-info h3{margin:4px 0;font-size:15px}.position{font-size:11px;color:#cbb4e2;text-transform:uppercase;letter-spacing:1px}
+.captain{display:inline-block;margin-top:8px;padding:5px 9px;background:#4c2b0b;color:#ffd78a;border-radius:20px;font-size:10px;font-weight:bold}
 .group-title{margin:25px 0 14px;color:#d8b4fe;font-size:18px}
-.empty{grid-column:1/-1;text-align:center;color:#aaa;border:1px dashed #553a6c;border-radius:12px;padding:30px}
-.apply{background:linear-gradient(120deg,#361052,#160d23);border:1px solid #7741a1;border-radius:18px;text-align:center;padding:45px 20px}
+.empty{grid-column:1/-1;text-align:center;color:#aaa;border:1px dashed #553a6c;border-radius:12px;padding:28px}
+.apply{background:linear-gradient(120deg,#361052,#160d23);border:1px solid #7741a1;border-radius:18px;text-align:center;padding:40px 20px}
 .socials{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}.socials a{color:white;text-decoration:none;border:1px solid #68408b;padding:13px 19px;border-radius:8px;background:#171020}
 #admin{background:#100b18}
-.admin-login{max-width:500px;margin:auto}.admin-list{display:grid;gap:12px;margin-top:20px}
-.admin-row{display:grid;grid-template-columns:64px 1fr auto;gap:13px;align-items:center;background:#1b1425;border:1px solid #49305e;padding:12px;border-radius:10px}
-.admin-row img{width:64px;height:64px;object-fit:cover;border-radius:8px}
+.admin-login{max-width:760px;margin:auto}.admin-list{display:grid;gap:12px;margin-top:20px}
+.admin-row{display:grid;grid-template-columns:58px 1fr auto;gap:13px;align-items:center;background:#1b1425;border:1px solid #49305e;padding:12px;border-radius:10px}
+.admin-row img{width:58px;height:58px;object-fit:cover;border-radius:8px}
 .admin-row p{font-size:12px;color:#bdb0c9;margin-top:4px}
 .admin-actions{display:flex;gap:6px;flex-wrap:wrap}.admin-actions button{padding:9px;font-size:11px}
 .danger{background:#702c37;color:#fff}.success{background:#286346;color:#fff}.neutral{background:#443354;color:#fff}
+.match-admin{background:#1b1425;border:1px solid #49305e;border-radius:10px;padding:14px;line-height:1.7}
+.match-admin p{font-size:13px;color:#cfc3da}
 footer{text-align:center;padding:28px 15px;border-top:1px solid var(--line);color:#8f8499;font-size:12px;line-height:2}
-@media(max-width:760px){header{justify-content:center;text-align:center}nav{justify-content:center}.about,.cards,.roster{grid-template-columns:1fr 1fr}section{padding:60px 5%}}
-@media(max-width:480px){.about,.cards,.roster{grid-template-columns:1fr}form{grid-template-columns:1fr}.field.full{grid-column:auto}.admin-row{grid-template-columns:54px 1fr}.admin-row img{width:54px;height:54px}.admin-actions{grid-column:1/-1}}
+.footer-brand{display:flex;align-items:center;justify-content:center;gap:9px;margin-bottom:10px;color:#fff;font-weight:900}
+@media(max-width:760px){header{justify-content:center;text-align:center}.brand{justify-content:center}nav{justify-content:center}.about,.cards,.roster{grid-template-columns:repeat(2,minmax(0,1fr))}section{padding:55px 5%}}
+@media(max-width:480px){.about,.cards,.roster{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.player-card img{height:105px}.player-info{padding:10px}.player-info h3{font-size:13px}form{grid-template-columns:1fr}.field.full{grid-column:auto}.admin-row{grid-template-columns:48px 1fr}.admin-row img{width:48px;height:48px}.admin-actions{grid-column:1/-1}}
 </style>
 </head>
 <body>
 <header>
- <div class="logo">LOS <span>GINECÓLOGOS</span> DEL GOL</div>
+ <div class="brand">
+  <svg class="logo-mark" viewBox="0 0 100 112" role="img" aria-label="Escudo de Los Ginecólogos del Gol">
+   <path d="M50 4 L91 19 V57 Q87 84 50 106 Q13 84 9 57 V19Z" fill="#160d25" stroke="#c084fc" stroke-width="4"/>
+   <path d="M50 12 L83 24 V56 Q79 78 50 96 Q21 78 17 56 V24Z" fill="none" stroke="#6b2a9b" stroke-width="2"/>
+   <path d="M50 25 L55 42 L73 42 L59 53 L64 71 L50 60 L36 71 L41 53 L27 42 L45 42Z" fill="#c084fc"/>
+   <path d="M25 79 Q50 88 75 79" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+   <text x="50" y="87" fill="#fff" font-size="8" font-weight="bold" text-anchor="middle">LGG</text>
+  </svg>
+  <div class="logo">LOS <span>GINECÓLOGOS</span><br>DEL GOL</div>
+ </div>
  <nav>
   <a href="#inicio">Inicio</a><a href="#plantilla">Plantilla</a><a href="#equipo">Identidad</a>
-  <a href="#registro">Inscripciones</a><a href="#redes">Redes</a><a href="#admin">Administración</a>
+  <a href="#registro">Inscripciones</a><a href="#partidos">Sacar partido</a><a href="#redes">Redes</a><a href="#admin">Administración</a>
  </nav>
 </header>
 
 <main>
 <section class="hero" id="inicio">
+ <svg class="logo-mark" viewBox="0 0 100 112" role="img" aria-label="Escudo de Los Ginecólogos del Gol">
+  <path d="M50 4 L91 19 V57 Q87 84 50 106 Q13 84 9 57 V19Z" fill="#160d25" stroke="#d8b4fe" stroke-width="4"/>
+  <path d="M50 12 L83 24 V56 Q79 78 50 96 Q21 78 17 56 V24Z" fill="none" stroke="#8737d0" stroke-width="2"/>
+  <path d="M50 25 L55 42 L73 42 L59 53 L64 71 L50 60 L36 71 L41 53 L27 42 L45 42Z" fill="#c084fc"/>
+  <path d="M25 79 Q50 88 75 79" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+  <text x="50" y="87" fill="#fff" font-size="8" font-weight="bold" text-anchor="middle">LGG</text>
+ </svg>
  <span class="tag">IBAGUÉ · TOLIMA · COLOMBIA · FÚTBOL 6</span>
  <h1>NO JUGAMOS<br><span>PARA PARTICIPAR.</span></h1>
  <p>Un equipo, una identidad y una sola mentalidad: competir, crecer y dejar huella dentro de la cancha.</p>
- <div class="buttons"><a class="btn primary" href="#registro">QUIERO SER PARTE</a><a class="btn secondary" href="#plantilla">VER PLANTILLA</a></div>
+ <div class="buttons"><a class="btn primary" href="#registro">QUIERO SER PARTE</a><a class="btn secondary" href="#partidos">RETAR AL EQUIPO</a></div>
 </section>
 
 <section id="plantilla">
@@ -101,6 +121,24 @@ footer{text-align:center;padding:28px 15px;border-top:1px solid var(--line);colo
  </div>
 </section>
 
+<section id="partidos">
+ <div class="section-title"><small>DESAFÍA AL EQUIPO</small><h2>¿QUIERES SACAR PARTIDO CONTRA NOSOTROS?</h2><p>Envíanos los datos de tu equipo y revisaremos la propuesta para coordinar el encuentro.</p></div>
+ <div class="form-panel">
+  <form id="matchForm">
+   <div class="field"><label for="matchPhone">Número de teléfono</label><input id="matchPhone" type="tel" maxlength="25" required placeholder="Ej. 300 123 4567"></div>
+   <div class="field"><label for="matchPlace">Lugar / cancha</label><input id="matchPlace" maxlength="120" required placeholder="Nombre o dirección de la cancha"></div>
+   <div class="field"><label for="matchDay">Día propuesto</label><input id="matchDay" type="date" required></div>
+   <div class="field"><label for="matchTime">Hora propuesta</label><input id="matchTime" type="time" required></div>
+   <div class="field"><label for="matchBet">¿Partido apostado?</label><select id="matchBet" required><option value="">Selecciona</option><option value="Sí">Sí</option><option value="No">No</option></select></div>
+   <div class="field"><label for="matchTeam">Nombre del equipo</label><input id="matchTeam" maxlength="100" required placeholder="Nombre de tu equipo"></div>
+   <div class="field full"><label for="matchCaptain">Capitán del equipo</label><input id="matchCaptain" maxlength="70" required placeholder="Nombre del capitán"></div>
+   <div class="field full"><button class="primary" id="submitMatch" type="submit">ENVIAR PROPUESTA DE PARTIDO</button></div>
+  </form>
+  <div class="status" id="matchStatus" role="status"></div>
+  <p class="hint" style="margin-top:14px;text-align:center">Enviar la propuesta no confirma el partido. La administración se comunicará contigo para confirmar disponibilidad y condiciones.</p>
+ </div>
+</section>
+
 <section id="redes">
  <div class="section-title"><small>SÍGUENOS</small><h2>EL MOVIMIENTO TAMBIÉN ESTÁ AFUERA</h2><p>Partidos, entrenamientos y todo lo que vivimos como equipo.</p></div>
  <div class="socials">
@@ -121,13 +159,20 @@ footer{text-align:center;padding:28px 15px;border-top:1px solid var(--line);colo
   <div class="status" id="adminStatus" role="status"></div>
   <div id="adminDashboard" hidden>
    <div class="actions"><button class="secondary" id="refreshAdmin" type="button">ACTUALIZAR SOLICITUDES</button><button class="danger" id="logoutButton" type="button">CERRAR SESIÓN</button></div>
-   <div id="pendingList" class="admin-list"></div>
+   <h3 class="group-title">Solicitudes de jugadores</h3><div id="pendingList" class="admin-list"></div>
    <h3 class="group-title">Jugadores aprobados</h3><div id="approvedList" class="admin-list"></div>
+   <h3 class="group-title">Propuestas para jugar contra nosotros</h3><div id="matchRequestsList" class="admin-list"></div>
   </div>
  </div>
 </section>
 </main>
-<footer>LOS GINECÓLOGOS DEL GOL © 2026<br>IBAGUÉ, TOLIMA · COLOMBIA<br>UNA PASIÓN. UN EQUIPO. UNA IDENTIDAD.</footer>
+<footer>
+ <div class="footer-brand">
+  <svg class="logo-mark" viewBox="0 0 100 112" role="img" aria-label="Escudo LGG"><path d="M50 4 L91 19 V57 Q87 84 50 106 Q13 84 9 57 V19Z" fill="#160d25" stroke="#c084fc" stroke-width="4"/><path d="M50 25 L55 42 L73 42 L59 53 L64 71 L50 60 L36 71 L41 53 L27 42 L45 42Z" fill="#c084fc"/><text x="50" y="87" fill="#fff" font-size="8" font-weight="bold" text-anchor="middle">LGG</text></svg>
+  LOS GINECÓLOGOS DEL GOL
+ </div>
+ LOS GINECÓLOGOS DEL GOL © 2026<br>IBAGUÉ, TOLIMA · COLOMBIA<br>UNA PASIÓN. UN EQUIPO. UNA IDENTIDAD.
+</footer>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
@@ -138,41 +183,56 @@ const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_
 const BUCKET = "fotos-jugadores";
 const $ = (id) => document.getElementById(id);
 
-function showStatus(id, message, isError=false) {
- const el=$(id); el.textContent=message; el.style.display="block";
+function showStatus(id,message,isError=false){
+ const el=$(id);el.textContent=message;el.style.display="block";
  el.style.background=isError?"#4a2029":"#21152d";
 }
-function safeText(value){return String(value ?? "").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function safeText(value){return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function fileExt(file){const ext=(file.name.split(".").pop()||"jpg").toLowerCase();return ["jpg","jpeg","png","webp"].includes(ext)?ext:"jpg";}
 
 $("playerPhoto").addEventListener("change",()=>{
- const file=$("playerPhoto").files[0], preview=$("photoPreview");
+ const file=$("playerPhoto").files[0],preview=$("photoPreview");
  if(!file){preview.style.display="none";return;}
  if(file.size>4*1024*1024){showStatus("registrationStatus","La foto supera los 4 MB. Elige una más pequeña.",true);$("playerPhoto").value="";preview.style.display="none";return;}
  preview.src=URL.createObjectURL(file);preview.style.display="block";
 });
 
 $("registrationForm").addEventListener("submit",async(e)=>{
- e.preventDefault();
- const button=$("submitRegistration");button.disabled=true;button.textContent="ENVIANDO...";
+ e.preventDefault();const button=$("submitRegistration");button.disabled=true;button.textContent="ENVIANDO...";
  try{
-  const nombre=$("playerName").value.trim();
-  const numero=Number($("playerNumber").value);
-  const posicion=$("playerPosition").value;
-  const foto=$("playerPhoto").files[0];
-  if(!nombre||!Number.isInteger(numero)||numero<1||numero>99||!["Arquero","Defensa","Central","Delantero"].includes(posicion)||!foto) throw new Error("Revisa los datos y selecciona una fotografía.");
-  if(foto.size>4*1024*1024) throw new Error("La fotografía debe pesar máximo 4 MB.");
-  if(!["image/jpeg","image/png","image/webp"].includes(foto.type)) throw new Error("Formato no permitido. Usa JPG, PNG o WebP.");
+  const nombre=$("playerName").value.trim(),numero=Number($("playerNumber").value),posicion=$("playerPosition").value,foto=$("playerPhoto").files[0];
+  if(!nombre||!Number.isInteger(numero)||numero<1||numero>99||!["Arquero","Defensa","Central","Delantero"].includes(posicion)||!foto)throw new Error("Revisa los datos y selecciona una fotografía.");
+  if(foto.size>4*1024*1024)throw new Error("La fotografía debe pesar máximo 4 MB.");
+  if(!["image/jpeg","image/png","image/webp"].includes(foto.type))throw new Error("Formato no permitido. Usa JPG, PNG o WebP.");
   const path=`solicitudes/${crypto.randomUUID()}.${fileExt(foto)}`;
   const {error:uploadError}=await supabaseClient.storage.from(BUCKET).upload(path,foto,{cacheControl:"3600",upsert:false,contentType:foto.type});
-  if(uploadError) throw uploadError;
+  if(uploadError)throw uploadError;
   const {data:urlData}=supabaseClient.storage.from(BUCKET).getPublicUrl(path);
   const {error:insertError}=await supabaseClient.from("jugadores").insert({nombre,numero,posicion,foto_url:urlData.publicUrl,estado:"pendiente",es_capitan:false,titular:false});
   if(insertError){await supabaseClient.storage.from(BUCKET).remove([path]);throw insertError;}
-  $("registrationForm").reset();$("photoPreview").style.display="none";
-  showStatus("registrationStatus","¡Inscripción recibida! Tu solicitud quedó pendiente de aprobación.");
+  $("registrationForm").reset();$("photoPreview").style.display="none";showStatus("registrationStatus","¡Inscripción recibida! Tu solicitud quedó pendiente de aprobación.");
  }catch(err){showStatus("registrationStatus",err.message||"No se pudo enviar la inscripción.",true);}
  finally{button.disabled=false;button.textContent="ENVIAR INSCRIPCIÓN";}
+});
+
+$("matchForm").addEventListener("submit",async(e)=>{
+ e.preventDefault();const button=$("submitMatch");button.disabled=true;button.textContent="ENVIANDO...";
+ try{
+  const payload={
+   telefono:$("matchPhone").value.trim(),
+   lugar:$("matchPlace").value.trim(),
+   dia:$("matchDay").value,
+   hora:$("matchTime").value,
+   apostado:$("matchBet").value,
+   nombre_equipo:$("matchTeam").value.trim(),
+   capitan:$("matchCaptain").value.trim()
+  };
+  if(Object.values(payload).some(v=>!v))throw new Error("Completa todos los campos.");
+  const {error}=await supabaseClient.from("solicitudes_partidos").insert(payload);
+  if(error)throw error;
+  $("matchForm").reset();showStatus("matchStatus","¡Propuesta enviada! La administración revisará los datos y se comunicará contigo para confirmar.");
+ }catch(err){showStatus("matchStatus","No se pudo enviar la propuesta: "+(err.message||"Error desconocido."),true);}
+ finally{button.disabled=false;button.textContent="ENVIAR PROPUESTA DE PARTIDO";}
 });
 
 function playerCard(p){
@@ -190,149 +250,80 @@ async function loadRoster(){
 }
 
 $("loginForm").addEventListener("submit",async(e)=>{
- e.preventDefault();
- $("loginButton").disabled=true;
- $("adminStatus").style.display="none";
+ e.preventDefault();$("loginButton").disabled=true;$("adminStatus").style.display="none";
  try{
-  const {data,error}=await supabaseClient.auth.signInWithPassword({
-   email:$("adminEmail").value.trim(),
-   password:$("adminPassword").value
-  });
-  if(error)throw error;
-  if(!data.user)throw new Error("Supabase inició sesión, pero no devolvió los datos del usuario.");
+  const {data,error}=await supabaseClient.auth.signInWithPassword({email:$("adminEmail").value.trim(),password:$("adminPassword").value});
+  if(error)throw error;if(!data.user)throw new Error("Supabase inició sesión, pero no devolvió los datos del usuario.");
   await showAdmin();
- }catch(err){
-  showStatus("adminStatus","Error al iniciar sesión: "+(err.message||"Error desconocido."),true);
- }finally{
-  $("loginButton").disabled=false;
- }
+ }catch(err){showStatus("adminStatus","Error al iniciar sesión: "+(err.message||"Error desconocido."),true);}
+ finally{$("loginButton").disabled=false;}
 });
 
-/* Devuelve el motivo exacto si la consulta de permisos falla. */
 async function isAdmin(){
  const {data:{user},error:userError}=await supabaseClient.auth.getUser();
-
- if(userError){
-  return {ok:false,message:"Error al verificar la sesión: "+userError.message};
- }
- if(!user){
-  return {ok:false,message:"No hay una sesión activa. Inicia sesión nuevamente."};
- }
-
- const {data,error}=await supabaseClient
-  .from("admin_users")
-  .select("user_id")
-  .eq("user_id",user.id)
-  .maybeSingle();
-
- if(error){
-  return {
-   ok:false,
-   message:"Error consultando admin_users: "+error.message+
-    (error.code?" (código "+error.code+")":"")
-  };
- }
- if(!data){
-  return {
-   ok:false,
-   message:"El usuario conectado no coincide con el administrador registrado. ID de sesión: "+user.id
-  };
- }
+ if(userError)return {ok:false,message:"Error al verificar la sesión: "+userError.message};
+ if(!user)return {ok:false,message:"No hay una sesión activa. Inicia sesión nuevamente."};
+ const {data,error}=await supabaseClient.from("admin_users").select("user_id").eq("user_id",user.id).maybeSingle();
+ if(error)return {ok:false,message:"Error consultando admin_users: "+error.message+(error.code?" (código "+error.code+")":"")};
+ if(!data)return {ok:false,message:"El usuario conectado no coincide con el administrador registrado. ID de sesión: "+user.id};
  return {ok:true,userId:user.id};
 }
-
 async function showAdmin(){
  const result=await isAdmin();
- if(!result.ok){
-  $("adminDashboard").hidden=true;
-  $("loginForm").hidden=false;
-  showStatus("adminStatus",result.message,true);
-  return;
- }
- $("loginForm").hidden=true;
- $("adminDashboard").hidden=false;
- $("adminStatus").style.display="none";
- await loadAdminLists();
+ if(!result.ok){$("adminDashboard").hidden=true;$("loginForm").hidden=false;showStatus("adminStatus",result.message,true);return;}
+ $("loginForm").hidden=true;$("adminDashboard").hidden=false;$("adminStatus").style.display="none";await loadAdminLists();
 }
-
 async function loadAdminLists(){
  const pending=$("pendingList"),approved=$("approvedList");
- pending.innerHTML='<div class="empty">Cargando solicitudes...</div>';
- approved.innerHTML='<div class="empty">Cargando jugadores...</div>';
+ pending.innerHTML='<div class="empty">Cargando solicitudes...</div>';approved.innerHTML='<div class="empty">Cargando jugadores...</div>';
  const {data,error}=await supabaseClient.from("jugadores").select("*").order("created_at",{ascending:false});
- if(error){
-  pending.innerHTML=`<div class="empty">${safeText(error.message)}</div>`;
-  approved.innerHTML="";
-  return;
- }
+ if(error){pending.innerHTML=`<div class="empty">${safeText(error.message)}</div>`;approved.innerHTML="";return;}
  const pend=(data||[]).filter(p=>p.estado==="pendiente"),ok=(data||[]).filter(p=>p.estado==="aprobado");
  pending.innerHTML=pend.length?pend.map(adminCard).join(""):'<div class="empty">No hay solicitudes pendientes.</div>';
  approved.innerHTML=ok.length?ok.map(adminCard).join(""):'<div class="empty">Todavía no hay jugadores aprobados.</div>';
+ await loadMatchRequests();
 }
-
+async function loadMatchRequests(){
+ const el=$("matchRequestsList");el.innerHTML='<div class="empty">Cargando propuestas...</div>';
+ const {data,error}=await supabaseClient.from("solicitudes_partidos").select("*").order("created_at",{ascending:false});
+ if(error){el.innerHTML=`<div class="empty">No se pudieron cargar las propuestas: ${safeText(error.message)}</div>`;return;}
+ el.innerHTML=data?.length?data.map(m=>`<article class="match-admin"><strong>${safeText(m.nombre_equipo)}</strong><p>Capitán: ${safeText(m.capitan)} · Teléfono: ${safeText(m.telefono)}</p><p>Lugar: ${safeText(m.lugar)}</p><p>Fecha: ${safeText(m.dia)} · Hora: ${safeText(m.hora)}</p><p>Partido apostado: ${safeText(m.apostado)}</p></article>`).join(""):'<div class="empty">Todavía no hay propuestas de partidos.</div>';
+}
 function adminCard(p){
  const pending=p.estado==="pendiente";
  return `<div class="admin-row"><img src="${safeText(p.foto_url||"")}" alt=""><div><strong>${safeText(p.nombre)} · #${safeText(p.numero)}</strong><p>${safeText(p.posicion)} · ${pending?"Pendiente":(p.es_capitan?"Capitán":"Aprobado")}</p></div><div class="admin-actions">${pending?`<button class="success" data-action="approve" data-id="${p.id}">APROBAR</button><button class="danger" data-action="reject" data-id="${p.id}">RECHAZAR</button>`:`<button class="neutral" data-action="captain" data-id="${p.id}">${p.es_capitan?"QUITAR CAPITÁN":"HACER CAPITÁN"}</button><button class="neutral" data-action="starter" data-id="${p.id}">${p.titular?"PASAR A SUPLENTES":"HACER TITULAR"}</button><button class="danger" data-action="delete" data-id="${p.id}">ELIMINAR</button>`}</div></div>`;
 }
-
 $("adminDashboard").addEventListener("click",async(e)=>{
- const b=e.target.closest("button[data-action]");
- if(!b)return;
- b.disabled=true;
+ const b=e.target.closest("button[data-action]");if(!b)return;b.disabled=true;
  const id=b.dataset.id,action=b.dataset.action;
  try{
   let result;
-  if(action==="approve") result=await supabaseClient.from("jugadores").update({estado:"aprobado"}).eq("id",id);
-  if(action==="reject") result=await supabaseClient.from("jugadores").update({estado:"rechazado"}).eq("id",id);
+  if(action==="approve")result=await supabaseClient.from("jugadores").update({estado:"aprobado"}).eq("id",id);
+  if(action==="reject")result=await supabaseClient.from("jugadores").update({estado:"rechazado"}).eq("id",id);
   if(action==="captain"){
-   const {data:current,error:readError}=await supabaseClient.from("jugadores").select("es_capitan").eq("id",id).single();
-   if(readError)throw readError;
-   if(current?.es_capitan){
-    result=await supabaseClient.from("jugadores").update({es_capitan:false}).eq("id",id);
-   }else{
-    const {error:clearError}=await supabaseClient.from("jugadores").update({es_capitan:false}).eq("estado","aprobado");
-    if(clearError)throw clearError;
-    result=await supabaseClient.from("jugadores").update({es_capitan:true}).eq("id",id);
-   }
+   const {data:current,error:readError}=await supabaseClient.from("jugadores").select("es_capitan").eq("id",id).single();if(readError)throw readError;
+   if(current?.es_capitan)result=await supabaseClient.from("jugadores").update({es_capitan:false}).eq("id",id);
+   else{const {error:clearError}=await supabaseClient.from("jugadores").update({es_capitan:false}).eq("estado","aprobado");if(clearError)throw clearError;result=await supabaseClient.from("jugadores").update({es_capitan:true}).eq("id",id);}
   }
   if(action==="starter"){
-   const {data:current,error:readError}=await supabaseClient.from("jugadores").select("titular").eq("id",id).single();
-   if(readError)throw readError;
+   const {data:current,error:readError}=await supabaseClient.from("jugadores").select("titular").eq("id",id).single();if(readError)throw readError;
    result=await supabaseClient.from("jugadores").update({titular:!current?.titular}).eq("id",id);
   }
-  if(action==="delete"){
-   if(!confirm("¿Eliminar este jugador definitivamente?"))return;
-   result=await supabaseClient.from("jugadores").delete().eq("id",id);
-  }
-  if(result?.error)throw result.error;
-  await loadAdminLists();
-  await loadRoster();
- }catch(err){
-  showStatus("adminStatus",err.message||"No se pudo completar la acción.",true);
- }finally{
-  b.disabled=false;
- }
+  if(action==="delete"){if(!confirm("¿Eliminar este jugador definitivamente?"))return;result=await supabaseClient.from("jugadores").delete().eq("id",id);}
+  if(result?.error)throw result.error;await loadAdminLists();await loadRoster();
+ }catch(err){showStatus("adminStatus",err.message||"No se pudo completar la acción.",true);}
+ finally{b.disabled=false;}
 });
-
 $("refreshAdmin").addEventListener("click",loadAdminLists);
 $("logoutButton").addEventListener("click",async()=>{
- await supabaseClient.auth.signOut();
- $("adminDashboard").hidden=true;
- $("loginForm").hidden=false;
- showStatus("adminStatus","Sesión cerrada correctamente.");
+ await supabaseClient.auth.signOut();$("adminDashboard").hidden=true;$("loginForm").hidden=false;showStatus("adminStatus","Sesión cerrada correctamente.");
 });
-
 supabaseClient.auth.getSession().then(async({data,error})=>{
- if(error){
-  showStatus("adminStatus","No se pudo comprobar la sesión: "+error.message,true);
-  return;
- }
+ if(error){showStatus("adminStatus","No se pudo comprobar la sesión: "+error.message,true);return;}
  if(data.session)await showAdmin();
 });
 loadRoster();
-supabaseClient.channel("jugadores-live")
- .on("postgres_changes",{event:"*",schema:"public",table:"jugadores"},()=>loadRoster())
- .subscribe();
+supabaseClient.channel("jugadores-live").on("postgres_changes",{event:"*",schema:"public",table:"jugadores"},()=>loadRoster()).subscribe();
 </script>
 </body>
 </html>
